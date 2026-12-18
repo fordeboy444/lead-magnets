@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 100-a-day video outreach playbook</title>
+<meta name="description" content="The 100-a-day video outreach playbook. Seven stages from high-intent lead sourcing to tracked bookings, broken down from Cameron Jeanes&#x27;s Claude Code workflow. A free guide from SynargyLabs.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="magnet-form" content="slides">
+<link rel="canonical" href="https://fordeboy444.github.io/lead-magnets/loom-outreach/">
+<meta property="og:title" content="The 100-a-day video outreach playbook">
+<meta property="og:description" content="The 100-a-day video outreach playbook. Seven stages from high-intent lead sourcing to tracked bookings, broken down from Cameron Jeanes&#x27;s Claude Code workflow. A free guide from SynargyLabs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fordeboy444.github.io/lead-magnets/loom-outreach/">
+<meta property="og:image" content="https://fordeboy444.github.io/lead-magnets/loom-outreach/preview.png">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url("../assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --ground:#F4EFE8;--alt:#FBF8F4;--ink:#191714;--muted:#6A6158;--accent:#B44A21;
+  --line:#DCD1C5;--dark:#171512;--white:#FFFFFF;
+  --nav:72px;--padt:120px;--padb:72px;--gut:clamp(24px,5vw,80px);--wrap:1200px;
+  --t-h1:clamp(42px,5.2vw,76px);--t-h2:clamp(30px,3.4vw,48px);--t-h3:clamp(20px,1.6vw,24px);
+  --t-lead:20px;--t-body:16px;--t-small:14px;--t-label:13px;
+  --r-sm:6px;--r-md:8px;--r-lg:12px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:400 var(--t-body)/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,figure,blockquote{margin:0}
+.wrap{width:calc(100% - 2 * var(--gut));max-width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ink);color:var(--white);
+  padding:12px 18px;border-radius:var(--r-sm);font-weight:600}
+.skip:focus{left:24px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:10;background:var(--ground);
+  border-bottom:1px solid var(--line)}
+.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;
+  width:calc(var(--p,0)*100%);background:var(--accent);pointer-events:none}
+.nav-in{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-sec{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;
+  visibility:hidden;white-space:nowrap}
+.nav.in-section .nav-sec{visibility:visible}
+.ns-counter{display:flex;align-items:baseline;gap:5px}
+.ns-num{font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--accent);letter-spacing:-.01em}
+.ns-of{font:500 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted)}
+.ns-name{font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);
+  padding-left:12px;border-left:1px solid var(--line);overflow:hidden;text-overflow:ellipsis}
+.nav-sec.is-end .ns-name{border-left:0;padding-left:0}
+.ns-ticks{display:flex;gap:5px;margin-left:6px}
+.ns-ticks i{display:block;width:16px;height:3px;border-radius:1px;background:var(--line)}
+.ns-ticks i.done{background:var(--ink)}
+.ns-ticks i.on{background:var(--accent)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.label-short{display:none}
+.brand img{width:30px;height:30px;border-radius:var(--r-sm)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+  padding:0 24px;border:1px solid transparent;border-radius:var(--r-md);
+  font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+.btn--primary{background:var(--dark);color:var(--white)}
+.btn--primary:hover{background:var(--accent);transform:translateY(-1px)}
+.btn--primary:active{transform:translateY(1px) scale(.995)}
+.btn--sm{min-height:46px;padding:0 18px;font-size:15px}
+.btn svg{width:16px;height:16px}
+
+/* Hero */
+.hero{min-height:100svh;padding:calc(var(--nav) + 96px) 0 64px;display:flex;align-items:stretch}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr;gap:32px;align-items:stretch}
+.hero-copy{grid-column:1 / span 6;display:flex;flex-direction:column;padding-top:8px}
+.hero-copy:only-child{grid-column:1 / -1}
+.loop-figure{grid-column:7 / span 6;margin:0;align-self:center;min-width:0}
+.loop-figure svg{display:block;width:100%;height:auto;max-height:calc(100svh - var(--nav) - 190px)}
+.eyebrow{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;
+  letter-spacing:.02em;color:var(--accent);margin-bottom:18px}
+h1{font:400 var(--t-h1)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
+.lead{margin-top:24px;max-width:46ch;color:var(--muted);font-size:var(--t-lead);line-height:1.5}
+.actions{margin-top:32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nb{white-space:nowrap}
+.text-link{display:inline-flex;align-items:center;min-height:46px;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
+  transition:background-size .25s var(--ease);padding-bottom:2px}
+.text-link:hover{background-size:100% 1px}
+.fact{margin-top:auto;padding-top:22px;color:var(--muted);font-size:var(--t-small)}
+.artifact{grid-column:8 / span 5;margin:0;border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;background:var(--alt);aspect-ratio:4/5;max-height:calc(100svh - var(--nav) - 120px)}
+.artifact img{width:100%;height:100%;object-fit:contain;object-position:top center;background:var(--alt);
+  transition:transform .5s var(--ease)}
+.artifact:hover img{transform:scale(1.02)}
+
+/* Sections */
+.section{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;align-items:flex-start}
+.section-head{max-width:64ch}
+h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin-top:18px;color:var(--muted);max-width:54ch}
+.cards{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{padding:28px 28px 30px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--alt);
+  transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .num{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
+.card h3{font:600 var(--t-h3)/1.3 "Instrument Sans",system-ui,sans-serif;margin-top:14px;letter-spacing:-.01em}
+.card p{margin-top:8px;color:var(--muted);max-width:40ch}
+#inside{flex-direction:column;align-items:stretch}
+#inside .wrap{flex:1;display:flex;flex-direction:column}
+#inside .cards{flex:1}
+#inside .card{display:flex;flex-direction:column;justify-content:space-between}
+
+/* Method */
+.stats{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.stat b{display:block;font:400 clamp(44px,4.6vw,64px)/1 "Instrument Serif",Georgia,serif;
+  letter-spacing:-.02em;color:var(--ink)}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:var(--t-small);max-width:22ch}
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{padding-top:18px;border-top:2px solid var(--ink)}
+.step .num{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
+.step h3{font:600 var(--t-h3)/1.3 "Instrument Sans",system-ui,sans-serif;margin-top:12px}
+.step p{margin-top:8px;color:var(--muted);max-width:34ch}
+
+/* FAQ */
+.faq{margin-top:28px;border-top:1px solid var(--line);max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:12px 0;cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted)}
+.faq details[open] summary::after{content:"3"}
+.faq p{padding:0 0 12px;color:var(--muted);max-width:60ch}
+
+/* Close */
+.closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column}
+.closing:not(.closing--bare){padding:calc(var(--nav) + 34px) 0 40px}
+.closing:not(.closing--bare) .quote p{font-size:clamp(32px,3.3vw,48px)}
+.closing:not(.closing--bare) .faq{margin-top:18px}
+.closing:not(.closing--bare) .foot{padding-top:18px}
+.closing .wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.quote{max-width:26ch}
+.quote p{font:400 clamp(38px,4.4vw,64px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.closing--bare .quote{margin-block:auto;max-width:22ch}
+.closing--bare .quote p{font-size:clamp(44px,5.4vw,86px)}
+.quote footer{margin-top:18px;color:var(--muted);font-size:var(--t-small)}
+.close-actions{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.keyword{color:var(--muted);font-size:var(--t-small)}
+.foot{border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:32px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-weight:600}
+.who span{color:var(--muted);font-size:var(--t-small)}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:var(--t-small)}
+.links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.links a:hover{border-color:var(--accent)}
+.legal{width:100%;color:var(--muted);font-size:var(--t-label);padding-top:8px}
+
+@media (max-width:1023px){
+  .cards{gap:20px}
+  .card{padding:24px}
+}
+@media (max-width:900px){
+  :root{--nav:64px;--padt:96px;--padb:56px}
+  .section,.closing{min-height:auto;padding-top:var(--padt);padding-bottom:var(--padb)}
+  .hero{padding-top:calc(var(--nav) + 64px)}
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .hero-copy{grid-column:auto}
+  .loop-figure{grid-column:auto;padding-top:8px}
+  .loop-figure svg{max-height:300px}
+  h1{max-width:16ch}
+  .cards{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:26px}
+  .ns-ticks{display:none}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+  .step .num{grid-row:1 / span 2}
+  .step h3,.step p{margin-top:0}
+  .step h3{grid-column:2}
+  .step p{grid-column:2}
+}
+@media (max-width:640px){
+  :root{--nav:56px;--padt:80px;--padb:96px}
+  .hero{padding-top:calc(var(--nav) + 44px);padding-bottom:44px}
+  .loop-figure svg{max-height:250px}
+  .actions{gap:10px}
+  .btn{width:100%}
+  .btn--sm{width:auto}
+  .nav-sec{gap:6px}
+  .ns-name{display:none}
+  .brand span{font-size:16px}
+  .label-full{display:none}
+  .label-short{display:inline}
+  .stats{grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat b{font-size:38px}
+  .stat span{font-size:13px}
+  h1{font-size:clamp(38px,11vw,52px);letter-spacing:-.02em}
+  .lead{font-size:18px;margin-top:20px}
+  .cards{grid-template-columns:1fr;margin-top:32px}
+  .card{padding:22px}
+  .stats{grid-template-columns:repeat(3,1fr);padding:26px 0;margin-top:32px;gap:12px}
+  .stat b{font-size:38px}
+  .steps{margin-top:32px}
+  .close-actions .btn{width:100%}
+  .foot{flex-direction:column;gap:20px}
+}
+@media (max-width:360px){
+  .nav-sec{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero [data-enter]{opacity:1!important;transform:none!important}
+}
+/* The hero enters once on load. Nothing enters on scroll. */
+[data-enter]{opacity:0;transform:translateY(18px);animation:enter .7s var(--ease) .05s both}
+[data-enter="2"]{animation-delay:.13s}
+[data-enter="3"]{animation-delay:.21s}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* Inline guide: the lead magnet pages are the page. */
+.doc{flex-direction:column;align-items:stretch}
+.doc .wrap{flex:1;display:flex;flex-direction:column}
+.doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-bottom:24px;border-bottom:1px solid var(--ink)}
+.doc-kicker{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);
+  letter-spacing:.02em;margin-bottom:12px}
+.doc-kicker b{color:var(--accent);font-weight:500}
+.doc-count{font:400 clamp(46px,4.4vw,64px)/.9 "Instrument Serif",Georgia,serif;color:var(--ink);
+  white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.doc-count small{font:400 15px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.doc-list{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:grid;grid-template-columns:100px minmax(150px,250px) 1fr;gap:8px 24px;
+  align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .num{font:400 clamp(30px,2.9vw,44px)/1 "Instrument Serif",Georgia,serif;color:var(--accent);letter-spacing:-.02em}
+.row .num.word{color:var(--muted);font-size:clamp(22px,2vw,30px)}
+.row h3{font:600 clamp(20px,1.7vw,25px)/1.25 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.row p{color:var(--muted);font-size:clamp(16px,1.25vw,18px);line-height:1.5;max-width:56ch}
+.stepline{flex:1;display:grid;grid-template-columns:28px 20px 1fr;gap:16px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.35vw,20px);line-height:1.4}
+.stepline:last-child{border-bottom:0}
+.stepline .sn{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.stepline::before{content:"";width:20px;height:20px;border:1.5px solid var(--ink);border-radius:2px}
+.note{padding-top:22px;border-top:1px solid var(--ink);display:grid;grid-template-columns:180px 1fr;
+  gap:10px 24px;align-items:baseline}
+.note span{display:block;font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.02em}
+.note p{font:400 clamp(24px,2.3vw,34px)/1.18 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+/* Page diagrams: a guide page with a "viz" key shows the drawing beside its list. */
+.doc--viz{padding-top:calc(var(--nav) + 40px);padding-bottom:48px}
+.doc--viz .doc-head{padding-bottom:20px}
+.doc--viz .doc-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);
+  gap:clamp(24px,3vw,48px);align-items:center;min-height:0}
+.viz{margin:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.viz svg{display:block;width:100%;height:auto;max-height:min(54vh,480px)}
+.vz-t{font-family:"Instrument Sans",system-ui,sans-serif;fill:#191714}
+.vz-s{font-family:"Instrument Serif",Georgia,serif;fill:#191714}
+.vz-m{fill:#6A6158}
+.vz-a{fill:#B44A21}
+.vz-n{font-weight:600}
+.vz-box{fill:#FBF8F4;stroke:#DCD1C5;stroke-width:1.5}
+.vz-box--acc{fill:#FBF8F4;stroke:#B44A21;stroke-width:1.8}
+.vz-ink{stroke:#191714;fill:none;stroke-width:1.5}
+.vz-line{stroke:#DCD1C5;fill:none;stroke-width:1.5}
+.vz-acc{stroke:#B44A21;fill:none;stroke-width:1.8}
+.vz-mline{stroke:#6A6158;fill:none;stroke-width:1.4}
+.vz-dash{stroke-dasharray:4 5}
+.vz-node{fill:#FBF8F4;stroke:#191714;stroke-width:1.5}
+.vz-node--hit{stroke:#B44A21;stroke-width:1.9}
+.vz-node--dot{stroke-width:1.4}
+.doc--viz .doc-list{min-width:0}
+.doc--viz .row{flex:none;grid-template-columns:54px 1fr;gap:1px 14px;align-items:start;
+  padding:clamp(8px,1.4vh,16px) 0}
+.doc--viz .row .num{grid-row:1 / span 2;font-size:clamp(25px,2.4vw,38px);line-height:1.15}
+.doc--viz .row .num.word{font-size:clamp(17px,1.5vw,24px);padding-top:3px}
+.doc--viz .row h3{font-size:clamp(18px,1.55vw,23px);line-height:1.2}
+.doc--viz .row p{grid-column:2;font-size:clamp(14px,1.1vw,16.5px);line-height:1.42;max-width:48ch}
+.doc--viz .stepline{flex:none;grid-template-columns:24px 18px 1fr;gap:12px;
+  padding:clamp(8px,1.3vh,15px) 0;font-size:clamp(14px,1.15vw,17px);line-height:1.38}
+.doc--viz .stepline::before{width:18px;height:18px}
+@media (max-height:800px) and (min-width:901px){
+  .doc--viz{padding-top:calc(var(--nav) + 20px);padding-bottom:24px}
+  .doc--viz .doc-head{padding-bottom:12px}
+  .doc--viz .doc-kicker{margin-bottom:6px}
+  .doc--viz .sub{margin-top:10px}
+  .doc--viz .row{padding:6px 0}
+  .doc--viz .row h3{font-size:clamp(17px,1.45vw,20px)}
+  .doc--viz .row p{font-size:14.5px;line-height:1.34}
+  .doc--viz .note{padding-top:12px}
+  .doc--viz .note p{font-size:clamp(21px,2vw,26px)}
+}
+.artifact--sheet{background:var(--alt)}
+.sheet{width:100%;height:100%;padding:30px 28px;display:flex;flex-direction:column;gap:10px;background:var(--alt)}
+.sheet .se{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.sheet .st{font:400 clamp(26px,2.6vw,34px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.sheet .ss{color:var(--muted);font-size:14px;line-height:1.45}
+.sheet ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.sheet li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.sheet li b{font-weight:500;color:var(--accent)}
+.sheet li em{font-style:normal;font-weight:600;display:block}
+.sheet li span{color:var(--muted);display:block;font-size:13px}
+@media (max-width:900px){
+  .row{flex:none;grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .row .num{grid-row:1 / span 2;align-self:start}
+  .row p{grid-column:2}
+  .stepline{flex:none;padding:14px 0}
+  .note{grid-template-columns:150px 1fr}
+  .doc-count{font-size:44px}
+  .doc--viz{padding-top:var(--padt);padding-bottom:var(--padb)}
+  .doc--viz .doc-head{padding-bottom:24px}
+  .doc--viz .doc-body{grid-template-columns:1fr;gap:24px}
+  .viz svg{max-height:360px}
+  .doc--viz .row{grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .doc--viz .row .num{font-size:34px}
+  .doc--viz .row .num.word{font-size:22px;padding-top:0}
+  .doc--viz .row h3{font-size:22px;line-height:1.25}
+  .doc--viz .row p{font-size:16px;line-height:1.5}
+  .doc--viz .stepline{grid-template-columns:24px 20px 1fr;gap:14px;padding:14px 0;
+    font-size:18px;line-height:1.4}
+  .doc--viz .stepline::before{width:20px;height:20px}
+}
+@media (max-width:640px){
+  .doc-head{gap:16px;padding-bottom:18px}
+  .doc-count{font-size:38px}
+  .doc-count small{font-size:13px}
+  .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .row .num{font-size:28px}
+  .row .num.word{font-size:20px}
+  .note{grid-template-columns:1fr;gap:6px}
+  .stepline{font-size:16px;grid-template-columns:20px 18px 1fr;gap:12px;padding:14px 0}
+  .stepline::before{width:18px;height:18px}
+  .doc--viz .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .doc--viz .row .num{font-size:28px}
+  .doc--viz .row .num.word{font-size:20px}
+  .doc--viz .stepline{grid-template-columns:20px 18px 1fr;gap:12px;font-size:16px}
+  .sheet{padding:18px 16px;gap:6px}
+  .sheet .st{font-size:24px}
+  .sheet li{padding:5px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../">
+      <img src="../assets/brand/synargylabs-mark.png" width="30" height="30" alt="">
+      <span>SYNARGYLABS</span>
+    </a>
+    <span class="nav-sec" aria-hidden="true"><span class="ns-counter"><b class="ns-num"></b><span class="ns-of"></span></span><span class="ns-name"></span><span class="ns-ticks"></span></span>
+    <a class="btn btn--primary btn--sm" href="loom-outreach.pdf" download="loom-outreach.pdf"><span class="label-full">Download resource</span><span class="label-short">Download</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-enter="1">FREE PLAYBOOK</p>
+        <h1 data-enter="1">The <span class="nb">100-a</span>-day video outreach playbook</h1>
+        <p class="lead" data-enter="2">Seven stages from high-intent lead sourcing to tracked bookings, broken down from Cameron Jeanes&#x27;s Claude Code workflow.</p>
+        <p class="fact" data-enter="2">7 stages · 2 routes per lead · 1 clip per industry</p>
+      </div>
+      <figure class="loop-figure"><svg viewBox="0 0 600 500" role="img" aria-label="Seven-stage personalised Loom outreach pipeline: 1 Find leads, 2 Master build, 3 Bulk video, 4 Lead page, 5 Approve, 6 Track, 7 Booked call."><defs><marker id="lp-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="lp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><style>.lp-box{fill:#FBF8F4;stroke:#DCD1C5;stroke-width:1.4}.lp-box--hit{fill:#FBF8F4;stroke:#B44A21;stroke-width:1.8}.lp-num{font:400 26px "Instrument Serif",Georgia,serif;fill:#B44A21}.lp-h{font:600 15px "Instrument Sans",system-ui,sans-serif;fill:#191714}.lp-s{font:400 13px "Instrument Sans",system-ui,sans-serif;fill:#6A6158}.lp-tag{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:#B44A21}.lp-tag-k{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:#191714}.lp-line{stroke:#191714;stroke-width:1.4;fill:none}.lp-acc{stroke:#B44A21;stroke-width:1.6;fill:none}.lp-rule{stroke:#DCD1C5;stroke-width:1.2}</style><rect class="lp-box" x="18" y="42" width="126" height="122" rx="4"/><text class="lp-num" x="32" y="76">01</text><text class="lp-h" x="32" y="110">Find leads</text><text class="lp-s" x="32" y="132">Ad Library or IG</text><text class="lp-tag" x="32" y="152">CLAUDE</text><line class="lp-line" x1="146" y1="103" x2="160" y2="103" marker-end="url(#lp-k)"/><rect class="lp-box" x="162" y="42" width="126" height="122" rx="4"/><text class="lp-num" x="176" y="76">02</text><text class="lp-h" x="176" y="110">Master build</text><text class="lp-s" x="176" y="132">1 Vercel template</text><text class="lp-tag" x="176" y="152">CLAUDE</text><line class="lp-line" x1="290" y1="103" x2="304" y2="103" marker-end="url(#lp-k)"/><rect class="lp-box" x="306" y="42" width="126" height="122" rx="4"/><text class="lp-num" x="320" y="76">03</text><text class="lp-h" x="320" y="110">Bulk video</text><text class="lp-s" x="320" y="132">1 clip, 100 edits</text><text class="lp-tag" x="320" y="152">CLAUDE</text><line class="lp-line" x1="434" y1="103" x2="448" y2="103" marker-end="url(#lp-k)"/><rect class="lp-box" x="450" y="42" width="126" height="122" rx="4"/><text class="lp-num" x="464" y="76">04</text><text class="lp-h" x="464" y="110">Lead page</text><text class="lp-s" x="464" y="132">Video + Cal embed</text><text class="lp-tag" x="464" y="152">CLAUDE</text><path class="lp-line" d="M513 168 V196 H153 V218" marker-end="url(#lp-k)"/><rect class="lp-box" x="90" y="222" width="126" height="122" rx="4"/><text class="lp-num" x="104" y="256">05</text><text class="lp-h" x="104" y="290">Approve</text><text class="lp-s" x="104" y="312">DM + email copy</text><text class="lp-tag" x="104" y="332">CLAUDE + YOU</text><line class="lp-line" x1="218" y1="283" x2="232" y2="283" marker-end="url(#lp-k)"/><rect class="lp-box" x="234" y="222" width="126" height="122" rx="4"/><text class="lp-num" x="248" y="256">06</text><text class="lp-h" x="248" y="290">Track</text><text class="lp-s" x="248" y="312">Opens + 10% play</text><text class="lp-tag" x="248" y="332">CLAUDE</text><line class="lp-acc" x1="362" y1="283" x2="376" y2="283" marker-end="url(#lp-a)"/><rect class="lp-box--hit" x="378" y="222" width="126" height="122" rx="4"/><text class="lp-num" x="392" y="256">07</text><text class="lp-h" x="392" y="290">Booked call</text><text class="lp-s" x="392" y="312">In your calendar</text><text class="lp-tag-k" x="392" y="332">YOU</text><line class="lp-rule" x1="18" y1="382" x2="582" y2="382"/><text class="lp-tag" x="18" y="410">CLAUDE DOES</text><text class="lp-s" x="18" y="434">Finds leads, swaps JSON mockups, edits Chrome-frame videos, ships pages, tracks opens.</text><text class="lp-tag-k" x="18" y="466">YOU DO</text><text class="lp-s" x="18" y="488">Record one face-cam batch per industry, approve drafts, take booked calls.</text></svg></figure>
+    </div>
+  </section>
+
+  <section class="section doc doc--viz" id="guide-1">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>01</b> of 06</p>
+          <h2>The seven-stage outreach system</h2>
+          <p class="sub">Claude handles sourcing, mockups, video edits, landing pages, and tracking while you film once and take calls.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">01<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 380" role="img" aria-label="Comparison: 100 manual Looms on the left versus 1 master template and 1 face-cam batch yielding 100 custom outputs via Claude."><defs><marker id="va-split" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="24" y="56" width="176" height="224" rx="4"/><text class="vz-s vz-m" x="112" y="120" text-anchor="middle" font-size="54">100</text><text class="vz-t vz-n" x="112" y="160" text-anchor="middle" font-size="18">manual Looms</text><text class="vz-t vz-m" x="112" y="198" text-anchor="middle" font-size="14">100 sites built</text><text class="vz-t vz-m" x="112" y="220" text-anchor="middle" font-size="14">100 screen recordings</text><text class="vz-t vz-m" x="112" y="242" text-anchor="middle" font-size="14">manual follow-up</text><line class="vz-acc" x1="208" y1="168" x2="272" y2="168" marker-end="url(#va-split)"/><rect class="vz-box--acc" x="280" y="56" width="176" height="224" rx="4"/><text class="vz-s vz-a" x="368" y="120" text-anchor="middle" font-size="54">1 + 1</text><text class="vz-t vz-n" x="368" y="160" text-anchor="middle" font-size="18">Claude pipeline</text><text class="vz-t" x="368" y="198" text-anchor="middle" font-size="14">1 master template</text><text class="vz-t" x="368" y="220" text-anchor="middle" font-size="14">1 face-cam batch</text><text class="vz-t vz-a" x="368" y="242" text-anchor="middle" font-size="14">100 custom outputs</text><line class="vz-line" x1="24" y1="316" x2="456" y2="316"/><text class="vz-t vz-m" x="240" y="344" text-anchor="middle" font-size="15">You film once and take calls. Claude builds and tracks.</text></svg></figure><div class="doc-list"><div class="row"><span class="num">1</span><h3>Find leads</h3><p>Search Meta Ad Library or Instagram similar accounts for active spenders with weak sites.</p></div><div class="row"><span class="num">2</span><h3>Build mockup</h3><p>Maintain one Vercel template per industry fed by a single JSON file per lead.</p></div><div class="row"><span class="num">3</span><h3>Bulk video</h3><p>Record one face-cam batch of names and lines while Claude edits the screen recording.</p></div><div class="row"><span class="num">4</span><h3>Their page</h3><p>Ship a personal VSL page with the video, mockup button, three fixes, and a booking calendar.</p></div><div class="row"><span class="num">5</span><h3>Approve and track</h3><p>Review written DMs before sending, then act on live opens and 10% video plays.</p></div></div></div>
+      <div class="note"><span>In one line</span><p>One master build and one bulk recording replace 100 manual Looms.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-2">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>02</b> of 06</p>
+          <h2>Two high-intent lead sources</h2>
+          <p class="sub">Target businesses already spending money on ads or active on social rather than cold scraped lists.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">02<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="Flowchart: Meta Ad Library and IG rabbit hole pass through a brand and leak filter into leads.csv with Status = New."><defs><marker id="vk-src" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="va-src" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="24" y="32" width="196" height="84" rx="4"/><text class="vz-t vz-n" x="42" y="64" font-size="18">Meta Ad Library</text><text class="vz-t vz-m" x="42" y="90" font-size="14">Active spenders + leaks</text><rect class="vz-box" x="260" y="32" width="196" height="84" rx="4"/><text class="vz-t vz-n" x="278" y="64" font-size="18">IG rabbit hole</text><text class="vz-t vz-m" x="278" y="90" font-size="14">Similar trade profiles</text><line class="vz-ink" x1="122" y1="120" x2="200" y2="174" marker-end="url(#vk-src)"/><line class="vz-ink" x1="358" y1="120" x2="280" y2="174" marker-end="url(#vk-src)"/><rect class="vz-box--acc" x="68" y="180" width="344" height="72" rx="4"/><text class="vz-t vz-n" x="240" y="210" text-anchor="middle" font-size="18">Skip big brands &amp; agencies</text><text class="vz-t vz-a" x="240" y="234" text-anchor="middle" font-size="14">Flag 1 concrete website or ad leak</text><line class="vz-acc" x1="240" y1="256" x2="240" y2="294" marker-end="url(#va-src)"/><rect class="vz-box" x="88" y="300" width="304" height="68" rx="4"/><text class="vz-t vz-n" x="240" y="329" text-anchor="middle" font-size="18">leads.csv (Status = New)</text><text class="vz-t vz-m" x="240" y="353" text-anchor="middle" font-size="14">URLs, socials, problem, contact</text></svg></figure><div class="doc-list"><div class="row"><span class="num word">Ads</span><h3>Meta Ad Library</h3><p>Search &quot;[INDUSTRY] free quote&quot;, &quot;[INDUSTRY] [CITY]&quot;, and &quot;[INDUSTRY] near me&quot; under All ads.</p></div><div class="row"><span class="num word">Filter</span><h3>Skip big brands</h3><p>Exclude franchises and agencies; log active ad count, oldest ad start date, and destination URL.</p></div><div class="row"><span class="num word">Leak</span><h3>Name one problem</h3><p>Broken click-to-call, slow mobile layout, missing quote form, or ads sent straight to Facebook.</p></div><div class="row"><span class="num word">IG</span><h3>Instagram rabbit hole</h3><p>Start on one trade profile, click Similar accounts, and cross-check Google Business.</p></div><div class="row"><span class="num word">CSV</span><h3>Save to leads.csv</h3><p>Store business name, URLs, public contact, one-sentence problem, and Status = New.</p></div></div></div>
+      <div class="note"><span>In one line</span><p>Businesses running active ads already have budget and a live conversion leak.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-3">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>03</b> of 06</p>
+          <h2>The master mockup architecture</h2>
+          <p class="sub">Never rebuild sites per prospect. Swap business data in JSON while keeping one industry template.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">03<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="Architecture: leads/[slug].json and industries/[id].json feed one Vercel template to render /[slug] personal page and /[slug]/site mockup."><defs><marker id="vk-rt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="va-rt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="24" y="28" width="200" height="66" rx="4"/><text class="vz-t vz-n" x="124" y="56" text-anchor="middle" font-size="17">leads/[slug].json</text><text class="vz-t vz-m" x="124" y="78" text-anchor="middle" font-size="13">Logo, colour, reviews</text><rect class="vz-box" x="256" y="28" width="200" height="66" rx="4"/><text class="vz-t vz-n" x="356" y="56" text-anchor="middle" font-size="17">industries/[id].json</text><text class="vz-t vz-m" x="356" y="78" text-anchor="middle" font-size="13">Services, photos, FAQs</text><line class="vz-ink" x1="124" y1="98" x2="205" y2="148" marker-end="url(#vk-rt)"/><line class="vz-ink" x1="356" y1="98" x2="275" y2="148" marker-end="url(#vk-rt)"/><rect class="vz-box" x="108" y="154" width="264" height="62" rx="4"/><text class="vz-t vz-n" x="240" y="182" text-anchor="middle" font-size="19">One Vercel template</text><text class="vz-t vz-m" x="240" y="203" text-anchor="middle" font-size="14">Zero per-lead code</text><line class="vz-acc" x1="180" y1="220" x2="124" y2="272" marker-end="url(#va-rt)"/><line class="vz-ink" x1="300" y1="220" x2="356" y2="272" marker-end="url(#vk-rt)"/><rect class="vz-box--acc" x="24" y="278" width="200" height="88" rx="4"/><text class="vz-s vz-a" x="124" y="308" text-anchor="middle" font-size="28">/[slug]</text><text class="vz-t vz-n" x="124" y="334" text-anchor="middle" font-size="15">Personal VSL page</text><text class="vz-t vz-m" x="124" y="354" text-anchor="middle" font-size="13">Video + 3 fixes + Cal</text><rect class="vz-box" x="256" y="278" width="200" height="88" rx="4"/><text class="vz-s" x="356" y="308" text-anchor="middle" font-size="28">/[slug]/site</text><text class="vz-t vz-n" x="356" y="334" text-anchor="middle" font-size="15">Full mockup build</text><text class="vz-t vz-m" x="356" y="354" text-anchor="middle" font-size="13">Hero + quote wizard</text></svg></figure><div class="doc-list"><div class="row"><span class="num word">JSON</span><h3>leads/[slug].json</h3><p>Holds business name, logo, brand colours, phone, suburb, Google reviews, and service areas.</p></div><div class="row"><span class="num word">Base</span><h3>industries/[id].json</h3><p>Holds shared services, photos, FAQs, and industry copy with zero per-lead code changes.</p></div><div class="row"><span class="num word">Route 1</span><h3>/[slug]/site</h3><p>The full mobile-first mockup featuring a click-to-call header and multi-step quote wizard.</p></div><div class="row"><span class="num word">Route 2</span><h3>/[slug]</h3><p>Personal VSL page with embedded video, mockup button, three improvements, and Cal.com embed.</p></div><div class="row"><span class="num word">Guard</span><h3>Add noindex</h3><p>Block search indexing on every lead route and exclude /preview from watch tracking.</p></div></div></div>
+      <div class="note"><span>In one line</span><p>A new lead requires one JSON file, never new frontend code.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-4">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>04</b> of 06</p>
+          <h2>One recording, 100 edited videos</h2>
+          <p class="sub">Bulk-film your face-cam pieces in five minutes on QuickTime and let Claude assemble every MP4.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">04<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="Diagram: 50 names, problem hooks, and one core walkthrough merge into an under-60-second simulated Chrome screen recording MP4."><defs><marker id="vk-vid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker></defs><rect class="vz-box" x="24" y="32" width="136" height="84" rx="4"/><text class="vz-s vz-a" x="38" y="58" font-size="22">1</text><text class="vz-t vz-n" x="38" y="82" font-size="15">50 names</text><text class="vz-t vz-m" x="38" y="102" font-size="12">Hey Bo, Hey Blake</text><line class="vz-ink" x1="92" y1="120" x2="184" y2="174" marker-end="url(#vk-vid)"/><rect class="vz-box" x="172" y="32" width="136" height="84" rx="4"/><text class="vz-s vz-a" x="186" y="58" font-size="22">2</text><text class="vz-t vz-n" x="186" y="82" font-size="15">Problem hook</text><text class="vz-t vz-m" x="186" y="102" font-size="12">No site / weak ads</text><line class="vz-ink" x1="240" y1="120" x2="240" y2="174" marker-end="url(#vk-vid)"/><rect class="vz-box" x="320" y="32" width="136" height="84" rx="4"/><text class="vz-s vz-a" x="334" y="58" font-size="22">3</text><text class="vz-t vz-n" x="334" y="82" font-size="15">Core demo</text><text class="vz-t vz-m" x="334" y="102" font-size="12">Mockup + CTA</text><line class="vz-ink" x1="388" y1="120" x2="296" y2="174" marker-end="url(#vk-vid)"/><rect class="vz-box--acc" x="48" y="180" width="384" height="176" rx="4"/><line class="vz-line" x1="48" y1="212" x2="432" y2="212"/><text class="vz-t vz-n" x="68" y="200" font-size="14">Chrome · Built for [business]</text><text class="vz-t vz-m" x="414" y="200" text-anchor="end" font-size="13">9:14 -&gt; 9:15</text><text class="vz-s" x="240" y="260" text-anchor="middle" font-size="32">videos/[slug].mp4</text><text class="vz-t vz-m" x="240" y="294" text-anchor="middle" font-size="14">Live site -&gt; new mockup -&gt; ad creative -&gt; dashboard</text><text class="vz-t vz-a" x="240" y="324" text-anchor="middle" font-size="14">Under 60s · synced cursor · face cam</text></svg></figure><div class="doc-list"><p class="stepline"><span class="sn">01</span><span>Read a batch of 50 prospect first names into a single face-cam QuickTime clip.</span></p><p class="stepline"><span class="sn">02</span><span>Film modular second lines matched to each lead problem: no site, weak site, or Facebook ads.</span></p><p class="stepline"><span class="sn">03</span><span>Record one core walkthrough of the mockup, quote wizard, and dashboard, plus CTA endings.</span></p><p class="stepline"><span class="sn">04</span><span>Claude cuts each under-60s MP4 inside a Chrome frame showing their site and mockup.</span></p><p class="stepline"><span class="sn">05</span><span>Sync a simulated cursor and ticking menu-bar clock (9:14 AM to 9:15 AM) to match your voiceover.</span></p><p class="stepline"><span class="sn">06</span><span>Export videos/[slug].mp4, upload to Bunny or Vimeo, and link it to their /[slug] page.</span></p></div></div>
+      <div class="note"><span>In one line</span><p>Five minutes on camera supplies personalised video assets for an entire batch.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-5">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>05</b> of 06</p>
+          <h2>Scripts and follow-up cadence</h2>
+          <p class="sub">Keep every message under 50 words, casual, free of hype, and tied to the one problem in leads.csv.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">05<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="Branching cadence: Day 0 message splits on Opened page into Day 2, Day 5, and Day 10 follow-ups for opened-no-reply versus not-opened-yet."><defs><marker id="vk-cad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="va-cad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="88" y="24" width="304" height="68" rx="4"/><text class="vz-t vz-n" x="240" y="52" text-anchor="middle" font-size="17">Day 0: DM · Email · Messenger</text><text class="vz-t vz-m" x="240" y="74" text-anchor="middle" font-size="13">Under 50 words · 1 problem · /[slug]</text><line class="vz-ink" x1="240" y1="96" x2="240" y2="128" marker-end="url(#vk-cad)"/><rect class="vz-box--acc" x="144" y="132" width="192" height="48" rx="4"/><text class="vz-t vz-n vz-a" x="240" y="161" text-anchor="middle" font-size="16">Opened the page?</text><line class="vz-acc" x1="180" y1="184" x2="124" y2="224" marker-end="url(#va-cad)"/><line class="vz-ink" x1="300" y1="184" x2="356" y2="224" marker-end="url(#vk-cad)"/><rect class="vz-box--acc" x="24" y="230" width="200" height="136" rx="4"/><text class="vz-t vz-n vz-a" x="124" y="258" text-anchor="middle" font-size="16">Opened, no reply</text><text class="vz-t" x="124" y="286" text-anchor="middle" font-size="13">Day 2: saw you checked it</text><text class="vz-t" x="124" y="312" text-anchor="middle" font-size="13">Day 5: second angle</text><text class="vz-t" x="124" y="338" text-anchor="middle" font-size="13">Day 10: quick check-in</text><rect class="vz-box" x="256" y="230" width="200" height="136" rx="4"/><text class="vz-t vz-n" x="356" y="258" text-anchor="middle" font-size="16">Not opened yet</text><text class="vz-t vz-m" x="356" y="286" text-anchor="middle" font-size="13">Day 2: resend link</text><text class="vz-t vz-m" x="356" y="312" text-anchor="middle" font-size="13">Day 5: shorter hook</text><text class="vz-t vz-m" x="356" y="338" text-anchor="middle" font-size="13">Day 10: close the loop</text></svg></figure><div class="doc-list"><div class="row"><span class="num word">Day 0</span><h3>Three first touches</h3><p>Instagram DM, email with subject line, and Messenger linking /[slug] with one easy question.</p></div><div class="row"><span class="num word">Day 2</span><h3>First nudge</h3><p>Branch copy by state: &quot;opened the page but didn&#x27;t reply&quot; versus &quot;hasn&#x27;t opened it yet&quot;.</p></div><div class="row"><span class="num word">Day 5</span><h3>Second angle</h3><p>Shorter follow-up highlighting a different benefit from their mockup or quote wizard.</p></div><div class="row"><span class="num word">Day 10</span><h3>Final check-in</h3><p>Brief close-the-loop note keeping the personal page handy without pitching price.</p></div><div class="row"><span class="num word">Replies</span><h3>Four objection scripts</h3><p>Pre-written answers for &quot;How much?&quot;, &quot;Not interested&quot;, &quot;Got a web guy&quot;, and &quot;More info&quot;.</p></div></div></div>
+      <div class="note"><span>In one line</span><p>Write every first message into leads.csv for human approval before sending.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-6">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>06</b> of 06</p>
+          <h2>Tracking and morning follow-up</h2>
+          <p class="sub">Sync page opens, 10% video plays, and bookings back into your tracker so you follow up live.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">06<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="Status pipeline: New, Built, Sent to Opened, Watched over 10% (fires live alert), and Replied or Booked."><defs><marker id="vk-trk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="va-trk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="40" y="26" width="400" height="62" rx="4"/><text class="vz-t vz-n" x="64" y="54" font-size="18">New -&gt; Built -&gt; Sent</text><text class="vz-t vz-m" x="64" y="76" font-size="14">Batch ready and approved</text><line class="vz-ink" x1="240" y1="90" x2="240" y2="108" marker-end="url(#vk-trk)"/><rect class="vz-box" x="40" y="112" width="400" height="62" rx="4"/><text class="vz-t vz-n" x="64" y="140" font-size="18">Opened /[slug]</text><text class="vz-t vz-m" x="64" y="162" font-size="14">Page view logged in tracker</text><line class="vz-ink" x1="240" y1="176" x2="240" y2="194" marker-end="url(#vk-trk)"/><rect class="vz-box--acc" x="40" y="198" width="400" height="62" rx="4"/><text class="vz-t vz-n vz-a" x="64" y="226" font-size="18">Watched &gt; 10%</text><text class="vz-t vz-m" x="64" y="248" font-size="14">Alert fires: call or message live</text><line class="vz-acc" x1="240" y1="262" x2="240" y2="280" marker-end="url(#va-trk)"/><rect class="vz-box" x="40" y="284" width="400" height="62" rx="4"/><text class="vz-t vz-n" x="64" y="312" font-size="18">Replied -&gt; Booked</text><text class="vz-t vz-m" x="64" y="334" font-size="14">Cal.com slot synced to CRM</text></svg></figure><div class="doc-list"><p class="stepline"><span class="sn">01</span><span>Log /[slug] opens, /[slug]/site clicks, video play thresholds, and calendar bookings in Supabase.</span></p><p class="stepline"><span class="sn">02</span><span>Advance status automatically: New, Built, Sent, Opened, Watched, Replied, Booked, Won or Lost.</span></p><p class="stepline"><span class="sn">03</span><span>Trigger an alert the moment a prospect watches past 10% so you can call or message live.</span></p><p class="stepline"><span class="sn">04</span><span>Run &quot;what&#x27;s on today&quot; each morning to put opened-no-reply leads at the top of the queue.</span></p><p class="stepline"><span class="sn">05</span><span>Pull due Day 2, Day 5, and Day 10 follow-ups with ready messages plus new builds ready to send.</span></p><p class="stepline"><span class="sn">06</span><span>Review weekly totals across sent, opened, replied, and booked before starting the next batch.</span></p></div></div>
+      <div class="note"><span>In one line</span><p>Live watch alerts turn cold outreach into warm calls while the mockup is open.</p></div>
+    </div>
+  </section>
+  <footer class="closing" id="get">
+    <div class="wrap">
+      
+        <blockquote class="quote">
+          <p>Everyone says I built you a free mockup in their outreach, yet they never actually build it.</p>
+          <footer>Cameron Jeanes, &quot;How I Send 100+ Personalised Looms / Day&quot; (13:09).</footer>
+        </blockquote>
+      <div class="faq"><details><summary>Do you film 100 separate videos a day?</summary><p>No. You record one five-minute face-cam batch of lead names, problem hooks, and endings, and Claude cuts each lead&#x27;s version.</p></details><details><summary>How does each lead get a custom website?</summary><p>One master industry template pulls every business name, logo, colour, phone number, and review from a single JSON data file.</p></details><details><summary>How do you know when a lead watches?</summary><p>The personal landing page logs opens and 10% video plays into the tracker so you can call while they are still looking.</p></details></div>
+      <div class="foot">
+        <div class="who">
+          <img src="../assets/brand/avatar.png" width="44" height="44" alt="">
+          <div><b>Tariq Forde</b><span>Founder, SynargyLabs</span></div>
+        </div>
+        <nav class="links" aria-label="Author links"><a href="https://www.linkedin.com/in/tariq-forde-94ba062a3/" rel="me">LinkedIn</a><a href="https://x.com/synargylabs_X" rel="me">X</a><a href="../">All resources</a></nav>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // One dealt moment: the figures count once, then rest.
+  var stats=document.querySelector('.stats');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el){
+    var target=parseInt(el.getAttribute('data-count'),10);
+    if(reduce||!target){el.textContent=String(target||el.textContent);return;}
+    var start=null;
+    function tick(t){
+      if(!start)start=t;
+      var p=Math.min(1,(t-start)/900);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=String(Math.round(target*eased));
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(stats&&'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting&&!seen){seen=true;stats.querySelectorAll('[data-count]').forEach(run);}
+    },{threshold:.35}).observe(stats);
+  }
+
+  // Section indicator in the nav: current part, title, ticks, and progress line.
+  var nav=document.querySelector('.nav');
+  var sec=nav?nav.querySelector('.nav-sec'):null;
+  if(sec){
+    var num=sec.querySelector('.ns-num'), of=sec.querySelector('.ns-of'),
+        name=sec.querySelector('.ns-name'), ticks=sec.querySelector('.ns-ticks');
+    var blocks=[].slice.call(document.querySelectorAll('main > section, main > footer'));
+    var guides=blocks.filter(function(b){return /^guide-\d+$/.test(b.id);});
+    var total=guides.length, pad=String(total).padStart?function(n){return String(n).padStart(2,'0');}:function(n){return (n<10?'0':'')+n;};
+    guides.forEach(function(){ticks.appendChild(document.createElement('i'));});
+    var items=blocks.map(function(b){
+      var m=/^guide-(\d+)$/.exec(b.id);
+      var h=b.querySelector('h2');
+      return {el:b, guide:m?parseInt(m[1],10):0, title:h?h.textContent.trim():''};
+    });
+    var lastKey='';
+    function update(){
+      var y=window.scrollY||document.documentElement.scrollTop;
+      var cur=null, marks=[];
+      items.forEach(function(it){marks.push(it.el.getBoundingClientRect().top+y);});
+      for(var i=0;i<items.length;i++){
+        if(marks[i]<=y+nav.offsetHeight+60)cur=items[i];
+      }
+      var key='hero';
+      if(cur&&cur.guide){key='g'+cur.guide;}
+      else if(cur&&(cur.el.id==='get'||cur.el.tagName==='FOOTER')){key='end';}
+      if(key!==lastKey){
+        lastKey=key;
+        if(cur&&cur.guide){
+          num.textContent=pad(cur.guide);
+          of.textContent='/ '+pad(total);
+          name.textContent=cur.title;
+          [].forEach.call(ticks.children,function(t,idx){
+            t.className=idx+1<cur.guide?'done':(idx+1===cur.guide?'on':'');
+          });
+          sec.classList.remove('is-end');
+          nav.classList.add('in-section');
+        }else if(key==='end'){
+          num.textContent='';
+          of.textContent='';
+          name.textContent='The close';
+          [].forEach.call(ticks.children,function(t){t.className='done';});
+          sec.classList.add('is-end');
+          nav.classList.add('in-section');
+        }else{
+          nav.classList.remove('in-section');
+        }
+      }
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+      nav.style.setProperty('--p',p.toFixed(4));
+    }
+    var ticking=false;
+    function onScroll(){
+      if(ticking)return;
+      ticking=true;
+      requestAnimationFrame(function(){ticking=false;update();});
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('load',update);
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){update();});}
+    update();
+    requestAnimationFrame(update);
+  }
+})();
+</script>
+</body>
+</html>

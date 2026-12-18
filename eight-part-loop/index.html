@@ -48,7 +48,22 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:10;background:var(--ground);
   border-bottom:1px solid var(--line)}
+.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;
+  width:calc(var(--p,0)*100%);background:var(--accent);pointer-events:none}
 .nav-in{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-sec{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;
+  visibility:hidden;white-space:nowrap}
+.nav.in-section .nav-sec{visibility:visible}
+.ns-counter{display:flex;align-items:baseline;gap:5px}
+.ns-num{font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--accent);letter-spacing:-.01em}
+.ns-of{font:500 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted)}
+.ns-name{font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);
+  padding-left:12px;border-left:1px solid var(--line);overflow:hidden;text-overflow:ellipsis}
+.nav-sec.is-end .ns-name{border-left:0;padding-left:0}
+.ns-ticks{display:flex;gap:5px;margin-left:6px}
+.ns-ticks i{display:block;width:16px;height:3px;border-radius:1px;background:var(--line)}
+.ns-ticks i.done{background:var(--ink)}
+.ns-ticks i.on{background:var(--accent)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
 .label-short{display:none}
 .brand img{width:30px;height:30px;border-radius:var(--r-sm)}
@@ -66,8 +81,11 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 
 /* Hero */
 .hero{min-height:100svh;padding:calc(var(--nav) + 96px) 0 64px;display:flex;align-items:stretch}
-.hero-grid{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;gap:24px;align-items:stretch}
-.hero-copy{display:flex;flex-direction:column;padding-top:8px}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr;gap:32px;align-items:stretch}
+.hero-copy{grid-column:1 / span 6;display:flex;flex-direction:column;padding-top:8px}
+.hero-copy:only-child{grid-column:1 / -1}
+.loop-figure{grid-column:7 / span 6;margin:0;align-self:center;min-width:0}
+.loop-figure svg{display:block;width:100%;height:auto;max-height:calc(100svh - var(--nav) - 190px)}
 .eyebrow{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;
   letter-spacing:.02em;color:var(--accent);margin-bottom:18px}
 h1{font:400 var(--t-h1)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
@@ -124,9 +142,15 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 
 /* Close */
 .closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column}
+.closing:not(.closing--bare){padding:calc(var(--nav) + 34px) 0 40px}
+.closing:not(.closing--bare) .quote p{font-size:clamp(32px,3.3vw,48px)}
+.closing:not(.closing--bare) .faq{margin-top:18px}
+.closing:not(.closing--bare) .foot{padding-top:18px}
 .closing .wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .quote{max-width:26ch}
 .quote p{font:400 clamp(38px,4.4vw,64px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.closing--bare .quote{margin-block:auto;max-width:22ch}
+.closing--bare .quote p{font-size:clamp(44px,5.4vw,86px)}
 .quote footer{margin-top:18px;color:var(--muted);font-size:var(--t-small)}
 .close-actions{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .keyword{color:var(--muted);font-size:var(--t-small)}
@@ -149,9 +173,14 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
   :root{--nav:64px;--padt:96px;--padb:56px}
   .section,.closing{min-height:auto;padding-top:var(--padt);padding-bottom:var(--padb)}
   .hero{padding-top:calc(var(--nav) + 64px)}
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .hero-copy{grid-column:auto}
+  .loop-figure{grid-column:auto;padding-top:8px}
+  .loop-figure svg{max-height:300px}
   h1{max-width:16ch}
   .cards{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr;gap:26px}
+  .ns-ticks{display:none}
   .steps{grid-template-columns:1fr;gap:26px}
   .step{display:grid;grid-template-columns:52px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
   .step .num{grid-row:1 / span 2}
@@ -162,9 +191,12 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 @media (max-width:640px){
   :root{--nav:56px;--padt:80px;--padb:96px}
   .hero{padding-top:calc(var(--nav) + 44px);padding-bottom:44px}
+  .loop-figure svg{max-height:250px}
   .actions{gap:10px}
   .btn{width:100%}
   .btn--sm{width:auto}
+  .nav-sec{gap:6px}
+  .ns-name{display:none}
   .brand span{font-size:16px}
   .label-full{display:none}
   .label-short{display:inline}
@@ -181,6 +213,9 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
   .close-actions .btn{width:100%}
   .foot{flex-direction:column;gap:20px}
 }
+@media (max-width:360px){
+  .nav-sec{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .hero [data-enter]{opacity:1!important;transform:none!important}
@@ -194,20 +229,74 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 /* Inline guide: the lead magnet pages are the page. */
 .doc{flex-direction:column;align-items:stretch}
 .doc .wrap{flex:1;display:flex;flex-direction:column}
-.doc-list{margin-top:28px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.row{display:grid;grid-template-columns:64px minmax(140px,240px) 1fr;gap:20px;align-items:baseline;
-  padding:14px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row .num{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
-.row .num.word{color:var(--muted)}
-.row h3{font:600 var(--t-h3)/1.25 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
-.row p{color:var(--muted);max-width:46ch}
-.stepline{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
-.stepline:first-child{border-top:1px solid var(--line)}
-.stepline::before{content:"";flex:0 0 18px;height:18px;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(3px)}
-.note{margin-top:22px}
+.doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-bottom:24px;border-bottom:1px solid var(--ink)}
+.doc-kicker{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);
+  letter-spacing:.02em;margin-bottom:12px}
+.doc-kicker b{color:var(--accent);font-weight:500}
+.doc-count{font:400 clamp(46px,4.4vw,64px)/.9 "Instrument Serif",Georgia,serif;color:var(--ink);
+  white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.doc-count small{font:400 15px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.doc-list{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:grid;grid-template-columns:100px minmax(150px,250px) 1fr;gap:8px 24px;
+  align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .num{font:400 clamp(30px,2.9vw,44px)/1 "Instrument Serif",Georgia,serif;color:var(--accent);letter-spacing:-.02em}
+.row .num.word{color:var(--muted);font-size:clamp(22px,2vw,30px)}
+.row h3{font:600 clamp(20px,1.7vw,25px)/1.25 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.row p{color:var(--muted);font-size:clamp(16px,1.25vw,18px);line-height:1.5;max-width:56ch}
+.stepline{flex:1;display:grid;grid-template-columns:28px 20px 1fr;gap:16px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.35vw,20px);line-height:1.4}
+.stepline:last-child{border-bottom:0}
+.stepline .sn{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.stepline::before{content:"";width:20px;height:20px;border:1.5px solid var(--ink);border-radius:2px}
+.note{padding-top:22px;border-top:1px solid var(--ink);display:grid;grid-template-columns:180px 1fr;
+  gap:10px 24px;align-items:baseline}
 .note span{display:block;font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.02em}
-.note p{font:400 clamp(24px,2.2vw,32px)/1.2 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin-top:6px}
+.note p{font:400 clamp(24px,2.3vw,34px)/1.18 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+/* Page diagrams: a guide page with a "viz" key shows the drawing beside its list. */
+.doc--viz{padding-top:calc(var(--nav) + 40px);padding-bottom:48px}
+.doc--viz .doc-head{padding-bottom:20px}
+.doc--viz .doc-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);
+  gap:clamp(24px,3vw,48px);align-items:center;min-height:0}
+.viz{margin:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.viz svg{display:block;width:100%;height:auto;max-height:min(54vh,480px)}
+.vz-t{font-family:"Instrument Sans",system-ui,sans-serif;fill:#191714}
+.vz-s{font-family:"Instrument Serif",Georgia,serif;fill:#191714}
+.vz-m{fill:#6A6158}
+.vz-a{fill:#B44A21}
+.vz-n{font-weight:600}
+.vz-box{fill:#FBF8F4;stroke:#DCD1C5;stroke-width:1.5}
+.vz-box--acc{fill:#FBF8F4;stroke:#B44A21;stroke-width:1.8}
+.vz-ink{stroke:#191714;fill:none;stroke-width:1.5}
+.vz-line{stroke:#DCD1C5;fill:none;stroke-width:1.5}
+.vz-acc{stroke:#B44A21;fill:none;stroke-width:1.8}
+.vz-mline{stroke:#6A6158;fill:none;stroke-width:1.4}
+.vz-dash{stroke-dasharray:4 5}
+.vz-node{fill:#FBF8F4;stroke:#191714;stroke-width:1.5}
+.vz-node--hit{stroke:#B44A21;stroke-width:1.9}
+.vz-node--dot{stroke-width:1.4}
+.doc--viz .doc-list{min-width:0}
+.doc--viz .row{flex:none;grid-template-columns:54px 1fr;gap:1px 14px;align-items:start;
+  padding:clamp(8px,1.4vh,16px) 0}
+.doc--viz .row .num{grid-row:1 / span 2;font-size:clamp(25px,2.4vw,38px);line-height:1.15}
+.doc--viz .row .num.word{font-size:clamp(17px,1.5vw,24px);padding-top:3px}
+.doc--viz .row h3{font-size:clamp(18px,1.55vw,23px);line-height:1.2}
+.doc--viz .row p{grid-column:2;font-size:clamp(14px,1.1vw,16.5px);line-height:1.42;max-width:48ch}
+.doc--viz .stepline{flex:none;grid-template-columns:24px 18px 1fr;gap:12px;
+  padding:clamp(8px,1.3vh,15px) 0;font-size:clamp(14px,1.15vw,17px);line-height:1.38}
+.doc--viz .stepline::before{width:18px;height:18px}
+@media (max-height:800px) and (min-width:901px){
+  .doc--viz{padding-top:calc(var(--nav) + 20px);padding-bottom:24px}
+  .doc--viz .doc-head{padding-bottom:12px}
+  .doc--viz .doc-kicker{margin-bottom:6px}
+  .doc--viz .sub{margin-top:10px}
+  .doc--viz .row{padding:6px 0}
+  .doc--viz .row h3{font-size:clamp(17px,1.45vw,20px)}
+  .doc--viz .row p{font-size:14.5px;line-height:1.34}
+  .doc--viz .note{padding-top:12px}
+  .doc--viz .note p{font-size:clamp(21px,2vw,26px)}
+}
 .artifact--sheet{background:var(--alt)}
 .sheet{width:100%;height:100%;padding:30px 28px;display:flex;flex-direction:column;gap:10px;background:var(--alt)}
 .sheet .se{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
@@ -219,12 +308,39 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 .sheet li em{font-style:normal;font-weight:600;display:block}
 .sheet li span{color:var(--muted);display:block;font-size:13px}
 @media (max-width:900px){
-  .row{grid-template-columns:48px 1fr;gap:6px 14px}
+  .row{flex:none;grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .row .num{grid-row:1 / span 2;align-self:start}
   .row p{grid-column:2}
-  .doc-list{margin-top:20px}
+  .stepline{flex:none;padding:14px 0}
+  .note{grid-template-columns:150px 1fr}
+  .doc-count{font-size:44px}
+  .doc--viz{padding-top:var(--padt);padding-bottom:var(--padb)}
+  .doc--viz .doc-head{padding-bottom:24px}
+  .doc--viz .doc-body{grid-template-columns:1fr;gap:24px}
+  .viz svg{max-height:360px}
+  .doc--viz .row{grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .doc--viz .row .num{font-size:34px}
+  .doc--viz .row .num.word{font-size:22px;padding-top:0}
+  .doc--viz .row h3{font-size:22px;line-height:1.25}
+  .doc--viz .row p{font-size:16px;line-height:1.5}
+  .doc--viz .stepline{grid-template-columns:24px 20px 1fr;gap:14px;padding:14px 0;
+    font-size:18px;line-height:1.4}
+  .doc--viz .stepline::before{width:20px;height:20px}
 }
 @media (max-width:640px){
-  .stepline{font-size:16px}
+  .doc-head{gap:16px;padding-bottom:18px}
+  .doc-count{font-size:38px}
+  .doc-count small{font-size:13px}
+  .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .row .num{font-size:28px}
+  .row .num.word{font-size:20px}
+  .note{grid-template-columns:1fr;gap:6px}
+  .stepline{font-size:16px;grid-template-columns:20px 18px 1fr;gap:12px;padding:14px 0}
+  .stepline::before{width:18px;height:18px}
+  .doc--viz .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .doc--viz .row .num{font-size:28px}
+  .doc--viz .row .num.word{font-size:20px}
+  .doc--viz .stepline{grid-template-columns:20px 18px 1fr;gap:12px;font-size:16px}
   .sheet{padding:18px 16px;gap:6px}
   .sheet .st{font-size:24px}
   .sheet li{padding:5px 0}
@@ -239,6 +355,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
       <img src="../assets/brand/synargylabs-mark.png" width="30" height="30" alt="">
       <span>SYNARGYLABS</span>
     </a>
+    <span class="nav-sec" aria-hidden="true"><span class="ns-counter"><b class="ns-num"></b><span class="ns-of"></span></span><span class="ns-name"></span><span class="ns-ticks"></span></span>
     <a class="btn btn--primary btn--sm" href="eight-part-loop.pdf" download="eight-part-loop.pdf"><span class="label-full">Download resource</span><span class="label-short">Download</span></a>
   </div>
 </header>
@@ -252,57 +369,102 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
         <p class="lead" data-enter="2">Eight parts. One weekly pass. The loop we ran for 15+ recruitment agencies.</p>
         <p class="fact" data-enter="2">8 parts · 1 weekly pass · 15+ agencies</p>
       </div>
+      <figure class="loop-figure"><svg viewBox="0 0 600 600" role="img" aria-label="The eight-part loop in order: Market, ICP model, signals, scoring, activation, won and lost, CRM, reporting. Step 6 rewrites step 2."><defs><marker id="loop-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><style>.loop-ring{fill:none;stroke:#DCD1C5;stroke-width:1.4}.loop-arrow{fill:none;stroke:#B44A21;stroke-width:1.6}.loop-rewrite{fill:none;stroke:#B44A21;stroke-width:1.6}.loop-node{fill:#FBF8F4;stroke:#191714;stroke-width:1.3}.loop-node--hit{stroke:#B44A21;stroke-width:1.6}.loop-num{font:500 15px "Instrument Sans",system-ui,sans-serif;fill:#191714}.loop-label{font:500 17px "Instrument Sans",system-ui,sans-serif;fill:#191714}.loop-rewrite-text{font:500 14px "Instrument Sans",system-ui,sans-serif;fill:#B44A21}</style><circle class="loop-ring" cx="300" cy="300" r="168"/><path class="loop-arrow" d="M181.2 181.2 A168 168 0 0 1 294.1 132.1" marker-end="url(#loop-ah)"/><path class="loop-rewrite" d="M199.6 400.4 Q238 238 400.4 199.6" marker-end="url(#loop-ah)"/><text class="loop-rewrite-text" x="334" y="350" text-anchor="middle">step 6</text><text class="loop-rewrite-text" x="334" y="371" text-anchor="middle">rewrites step 2</text><circle class="loop-node" cx="300.0" cy="132.0" r="22"/><text class="loop-num" x="300.0" y="132.0" text-anchor="middle" dy=".35em">1</text><circle class="loop-node loop-node--hit" cx="418.8" cy="181.2" r="22"/><text class="loop-num" x="418.8" y="181.2" text-anchor="middle" dy=".35em">2</text><circle class="loop-node" cx="468.0" cy="300.0" r="22"/><text class="loop-num" x="468.0" y="300.0" text-anchor="middle" dy=".35em">3</text><circle class="loop-node" cx="418.8" cy="418.8" r="22"/><text class="loop-num" x="418.8" y="418.8" text-anchor="middle" dy=".35em">4</text><circle class="loop-node" cx="300.0" cy="468.0" r="22"/><text class="loop-num" x="300.0" y="468.0" text-anchor="middle" dy=".35em">5</text><circle class="loop-node loop-node--hit" cx="181.2" cy="418.8" r="22"/><text class="loop-num" x="181.2" y="418.8" text-anchor="middle" dy=".35em">6</text><circle class="loop-node" cx="132.0" cy="300.0" r="22"/><text class="loop-num" x="132.0" y="300.0" text-anchor="middle" dy=".35em">7</text><circle class="loop-node" cx="181.2" cy="181.2" r="22"/><text class="loop-num" x="181.2" y="181.2" text-anchor="middle" dy=".35em">8</text><text class="loop-label" x="300.0" y="90.0" text-anchor="middle">Market</text><text class="loop-label" x="452.8" y="187.2" text-anchor="start">ICP model</text><text class="loop-label" x="502.0" y="306.0" text-anchor="start">Signals</text><text class="loop-label" x="452.8" y="424.8" text-anchor="start">Scoring</text><text class="loop-label" x="300.0" y="524.0" text-anchor="middle">Activation</text><text class="loop-label" x="147.2" y="424.8" text-anchor="end">Won and lost</text><text class="loop-label" x="98.0" y="306.0" text-anchor="end">CRM</text><text class="loop-label" x="147.2" y="187.2" text-anchor="end">Reporting</text></svg></figure>
     </div>
   </section>
 
-  <section class="section doc" id="guide-1">
+  <section class="section doc doc--viz" id="guide-1">
     <div class="wrap">
-      <div class="section-head">
-        <h2>The first four parts</h2>
-        <p class="sub">Who to work, and when the door opens.</p>
-      </div>
-      <div class="doc-list"><div class="row"><span class="num">1</span><h3>Market</h3><p>The niche the agency knows best.</p></div><div class="row"><span class="num">2</span><h3>ICP model</h3><p>Company fit, the buyer, the seat holder.</p></div><div class="row"><span class="num">3</span><h3>Signals</h3><p>A role goes live, a round closes, a desk opens.</p></div><div class="row"><span class="num">4</span><h3>Scoring</h3><p>High, medium, and low priority.</p></div></div>
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>01</b> of 06</p>
+          <h2>Why the loop</h2>
+          <p class="sub">Cold email reply rates fell from 6.5% to 1.8%. The question is no longer which tool to buy.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">01<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 420" role="img" aria-label="Bar chart of cold email reply rate: 6.5% in 2022 and 1.8% in 2026. A bar split shows 76% of the drop came before AI outreach."><defs><marker id="va-reply" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker><marker id="vm-reply" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6A6158"/></marker></defs><text class="vz-t vz-m" x="36" y="24" font-size="16">Cold email reply rate</text><rect x="92" y="82" width="96" height="210" fill="#191714"/><rect x="264" y="234" width="96" height="58" fill="#B44A21"/><text class="vz-s" x="140" y="72" text-anchor="middle" font-size="44">6.5%</text><text class="vz-s vz-a" x="312" y="220" text-anchor="middle" font-size="40">1.8%</text><line class="vz-ink" x1="36" y1="292" x2="444" y2="292"/><text class="vz-t vz-m" x="140" y="326" text-anchor="middle" font-size="18">2022</text><text class="vz-t vz-m" x="312" y="326" text-anchor="middle" font-size="18">2026</text><path class="vz-mline vz-dash" d="M196 92 L258 222" marker-end="url(#vm-reply)"/><line class="vz-line" x1="36" y1="346" x2="444" y2="346"/><text class="vz-t" x="36" y="368" font-size="16">76% of the drop came before AI outreach</text><rect x="36" y="380" width="310" height="14" fill="#B44A21"/><rect x="346" y="380" width="98" height="14" fill="#DCD1C5"/></svg></figure><div class="doc-list"><div class="row"><span class="num">2022</span><h3>6.5% reply rate</h3><p>Where cold email reply rates stood in 2022.</p></div><div class="row"><span class="num">2026</span><h3>1.8% reply rate</h3><p>The same measure, four years later.</p></div><div class="row"><span class="num">76%</span><h3>The drop came early</h3><p>76% of that drop came before AI outreach took off.</p></div><div class="row"><span class="num">49M</span><h3>Prospects examined</h3><p>Amplemarket looked at 49 million prospects in October.</p></div></div></div>
+      <div class="note"><span>In one line</span><p>Not which tool do we buy. Which part of the loop is missing.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-2">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>02</b> of 06</p>
+          <h2>The first four parts</h2>
+          <p class="sub">Who to work, and when the door opens.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">02<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 420" role="img" aria-label="A funnel of four parts: 1 Market, 2 ICP model, 3 Signals, 4 Scoring. Market and ICP model tell you who. Signals and Scoring tell you when."><defs></defs><rect class="vz-box" x="24" y="16" width="432" height="58" rx="4"/><text class="vz-s vz-a" x="42" y="54" font-size="28">1</text><text class="vz-t vz-n" x="78" y="53" font-size="21">Market</text><rect class="vz-box" x="61" y="90" width="358" height="58" rx="4"/><text class="vz-s vz-a" x="79" y="128" font-size="28">2</text><text class="vz-t vz-n" x="115" y="127" font-size="21">ICP model</text><rect class="vz-box" x="98" y="164" width="284" height="58" rx="4"/><text class="vz-s vz-a" x="116" y="202" font-size="28">3</text><text class="vz-t vz-n" x="152" y="201" font-size="21">Signals</text><rect class="vz-box" x="135" y="238" width="210" height="58" rx="4"/><text class="vz-s vz-a" x="153" y="276" font-size="28">4</text><text class="vz-t vz-n" x="189" y="275" font-size="21">Scoring</text><path class="vz-ink" d="M61 309 V316 H419 V309"/><text class="vz-t vz-m" x="240" y="344" text-anchor="middle" font-size="17">Fit tells you who</text><path class="vz-ink" d="M98 355 V362 H382 V355"/><text class="vz-t vz-m" x="240" y="390" text-anchor="middle" font-size="17">Signals tell you when</text></svg></figure><div class="doc-list"><div class="row"><span class="num">1</span><h3>Market</h3><p>The niche the agency knows best. Pick the desk before you pick the accounts.</p></div><div class="row"><span class="num">2</span><h3>ICP model</h3><p>Company fit, the buyer, the seat holder. Three layers in one model.</p></div><div class="row"><span class="num">3</span><h3>Signals</h3><p>A role goes live, a round closes, a desk opens. A signal is the reason to reach out now.</p></div><div class="row"><span class="num">4</span><h3>Scoring</h3><p>High, medium, and low priority. The score sets the order of the week.</p></div></div></div>
       <div class="note"><span>In one line</span><p>Fit tells you who. Signals tell you when.</p></div>
     </div>
   </section>
-  <section class="section doc" id="guide-2">
+  <section class="section doc doc--viz" id="guide-3">
     <div class="wrap">
-      <div class="section-head">
-        <h2>The last four parts</h2>
-        <p class="sub">How the touch runs, and what each loss teaches.</p>
-      </div>
-      <div class="doc-list"><div class="row"><span class="num">5</span><h3>Activation</h3><p>One channel for each tier.</p></div><div class="row"><span class="num">6</span><h3>Won and lost</h3><p>Re-read every loss. Name the real objection.</p></div><div class="row"><span class="num">7</span><h3>CRM</h3><p>Every contact validated, deduped, enriched.</p></div><div class="row"><span class="num">8</span><h3>Reporting</h3><p>Inbound against outbound, sent against booked.</p></div></div>
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>03</b> of 06</p>
+          <h2>The last four parts</h2>
+          <p class="sub">How the touch runs, and what each loss teaches.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">03<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 400" role="img" aria-label="A chain of four parts: 5 Activation, 6 Won and lost, 7 CRM, 8 Reporting. An arrow from step 6 goes back to step 2, the ICP model."><defs><marker id="vk-chain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191714"/></marker><marker id="va-chain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="252" y="44" width="204" height="56" rx="4"/><text class="vz-s vz-a" x="274" y="80" font-size="26">5</text><text class="vz-t vz-n" x="304" y="79" font-size="20">Activation</text><line class="vz-ink" x1="354" y1="104" x2="354" y2="122" marker-end="url(#vk-chain)"/><rect class="vz-box--acc" x="252" y="128" width="204" height="56" rx="4"/><text class="vz-s vz-a" x="274" y="164" font-size="26">6</text><text class="vz-t vz-n" x="304" y="163" font-size="20">Won and lost</text><line class="vz-ink" x1="354" y1="188" x2="354" y2="206" marker-end="url(#vk-chain)"/><rect class="vz-box" x="252" y="212" width="204" height="56" rx="4"/><text class="vz-s vz-a" x="274" y="248" font-size="26">7</text><text class="vz-t vz-n" x="304" y="247" font-size="20">CRM</text><line class="vz-ink" x1="354" y1="272" x2="354" y2="290" marker-end="url(#vk-chain)"/><rect class="vz-box" x="252" y="296" width="204" height="56" rx="4"/><text class="vz-s vz-a" x="274" y="332" font-size="26">8</text><text class="vz-t vz-n" x="304" y="331" font-size="20">Reporting</text><rect class="vz-box--acc vz-dash" x="20" y="128" width="150" height="56" rx="4"/><text class="vz-s vz-a" x="42" y="164" font-size="26">2</text><text class="vz-t vz-n" x="72" y="163" font-size="19">ICP model</text><line class="vz-acc" x1="248" y1="156" x2="178" y2="156" marker-end="url(#va-chain)"/><text class="vz-t vz-a" x="213" y="146" text-anchor="middle" font-size="14">rewrites</text></svg></figure><div class="doc-list"><div class="row"><span class="num">5</span><h3>Activation</h3><p>One channel for each tier. The tier sets the channel.</p></div><div class="row"><span class="num">6</span><h3>Won and lost</h3><p>Re-read every loss. Name the real objection. Then write it back into the ICP model.</p></div><div class="row"><span class="num">7</span><h3>CRM</h3><p>Every contact validated, deduped, enriched. The record stays clean before the next pass.</p></div><div class="row"><span class="num">8</span><h3>Reporting</h3><p>Inbound against outbound. Sent against booked. Two comparisons that show what moved.</p></div></div></div>
       <div class="note"><span>In one line</span><p>Step 6 rewrites step 2.</p></div>
     </div>
   </section>
-  <section class="section doc" id="guide-3">
+  <section class="section doc doc--viz" id="guide-4">
     <div class="wrap">
-      <div class="section-head">
-        <h2>The weekly pass</h2>
-        <p class="sub">One pass a week moves the loop.</p>
-      </div>
-      <div class="doc-list"><p class="stepline">Scan for signals: a role goes live, a round closes, a desk opens.</p><p class="stepline">Rescore the list into high, medium, and low priority.</p><p class="stepline">Activate each tier on its channel.</p><p class="stepline">Validate, dedupe, and enrich every contact in the CRM.</p><p class="stepline">Report inbound against outbound. Report sent against booked.</p><p class="stepline">Re-read every loss. Name the real objection. Rewrite step 2.</p></div>
-      <div class="note"><span>In one line</span><p>Step 6 rewrites step 2.</p></div>
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>04</b> of 06</p>
+          <h2>The weekly pass</h2>
+          <p class="sub">One pass a week moves the loop.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">04<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 440" role="img" aria-label="A six-step cycle for the weekly pass: scan for signals, rescore the list, activate tiers, clean the CRM, report, re-read losses. One pass a week."><defs><marker id="va-weekly" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><circle class="vz-line" cx="240" cy="220" r="128"/><path class="vz-acc" d="M290.0 102.2 A128 128 0 0 1 317.0 117.8" marker-end="url(#va-weekly)"/><path class="vz-acc" d="M367.0 204.4 A128 128 0 0 1 367.0 235.6" marker-end="url(#va-weekly)"/><path class="vz-acc" d="M317.0 322.2 A128 128 0 0 1 290.0 337.8" marker-end="url(#va-weekly)"/><path class="vz-acc" d="M190.0 337.8 A128 128 0 0 1 163.0 322.2" marker-end="url(#va-weekly)"/><path class="vz-acc" d="M113.0 235.6 A128 128 0 0 1 113.0 204.4" marker-end="url(#va-weekly)"/><path class="vz-acc" d="M163.0 117.8 A128 128 0 0 1 190.0 102.2" marker-end="url(#va-weekly)"/><circle class="vz-node" cx="240.0" cy="92.0" r="22"/><text class="vz-s" x="240.0" y="99.0" text-anchor="middle" font-size="20">1</text><circle class="vz-node" cx="350.9" cy="156.0" r="22"/><text class="vz-s" x="350.9" y="163.0" text-anchor="middle" font-size="20">2</text><circle class="vz-node" cx="350.9" cy="284.0" r="22"/><text class="vz-s" x="350.9" y="291.0" text-anchor="middle" font-size="20">3</text><circle class="vz-node" cx="240.0" cy="348.0" r="22"/><text class="vz-s" x="240.0" y="355.0" text-anchor="middle" font-size="20">4</text><circle class="vz-node" cx="129.1" cy="284.0" r="22"/><text class="vz-s" x="129.1" y="291.0" text-anchor="middle" font-size="20">5</text><circle class="vz-node" cx="129.1" cy="156.0" r="22"/><text class="vz-s" x="129.1" y="163.0" text-anchor="middle" font-size="20">6</text><text class="vz-s vz-a" x="240" y="214" text-anchor="middle" font-size="30">1 pass</text><text class="vz-s" x="240" y="246" text-anchor="middle" font-size="30">a week</text><text class="vz-t vz-n" x="240" y="32" text-anchor="middle" font-size="18">Scan for</text><text class="vz-t vz-n" x="240" y="54" text-anchor="middle" font-size="18">signals</text><text class="vz-t vz-n" x="382" y="152" text-anchor="start" font-size="18">Rescore</text><text class="vz-t vz-n" x="382" y="174" text-anchor="start" font-size="18">the list</text><text class="vz-t vz-n" x="382" y="280" text-anchor="start" font-size="18">Activate</text><text class="vz-t vz-n" x="382" y="302" text-anchor="start" font-size="18">tiers</text><text class="vz-t vz-n" x="240" y="392" text-anchor="middle" font-size="18">Clean</text><text class="vz-t vz-n" x="240" y="414" text-anchor="middle" font-size="18">the CRM</text><text class="vz-t vz-n" x="98" y="290" text-anchor="end" font-size="18">Report</text><text class="vz-t vz-n" x="98" y="152" text-anchor="end" font-size="18">Re-read</text><text class="vz-t vz-n" x="98" y="174" text-anchor="end" font-size="18">losses</text></svg></figure><div class="doc-list"><p class="stepline"><span class="sn">01</span><span>Scan for signals: a role goes live, a round closes, a desk opens.</span></p><p class="stepline"><span class="sn">02</span><span>Rescore the list into high, medium, and low priority.</span></p><p class="stepline"><span class="sn">03</span><span>Activate each tier on its channel.</span></p><p class="stepline"><span class="sn">04</span><span>Validate, dedupe, and enrich every contact in the CRM.</span></p><p class="stepline"><span class="sn">05</span><span>Report inbound against outbound. Report sent against booked.</span></p><p class="stepline"><span class="sn">06</span><span>Re-read every loss. Name the real objection. Rewrite step 2.</span></p></div></div>
+      <div class="note"><span>In one line</span><p>One pass a week moves the loop.</p></div>
     </div>
   </section>
-  <section class="section doc" id="guide-4">
+  <section class="section doc doc--viz" id="guide-5">
     <div class="wrap">
-      <div class="section-head">
-        <h2>The rules</h2>
-        <p class="sub">Five rules hold the loop together.</p>
-      </div>
-      <div class="doc-list"><p class="stepline">A tool is one step. The loop does the work.</p><p class="stepline">Fit tells you who. Signals tell you when.</p><p class="stepline">One channel for each tier.</p><p class="stepline">Re-read every loss. Name the real objection.</p><p class="stepline">Step 6 rewrites step 2.</p></div>
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>05</b> of 06</p>
+          <h2>The loss loop</h2>
+          <p class="sub">Step 6 rewrites step 2.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">05<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 440" role="img" aria-label="A four-step loop: 1 Lost deal, 2 Real objection, 3 ICP model, 4 Next pass. Center text: step 6 rewrites step 2."><defs><marker id="va-loss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><circle class="vz-line" cx="240" cy="220" r="132"/><path class="vz-acc" d="M297.9 101.4 A132 132 0 0 1 358.6 162.1" marker-end="url(#va-loss)"/><path class="vz-acc" d="M358.6 277.9 A132 132 0 0 1 297.9 338.6" marker-end="url(#va-loss)"/><path class="vz-acc" d="M182.1 338.6 A132 132 0 0 1 121.4 277.9" marker-end="url(#va-loss)"/><path class="vz-acc" d="M121.4 162.1 A132 132 0 0 1 182.1 101.4" marker-end="url(#va-loss)"/><circle class="vz-node" cx="240.0" cy="88.0" r="24"/><text class="vz-s vz-a" x="240.0" y="95.0" text-anchor="middle" font-size="21">1</text><circle class="vz-node" cx="372.0" cy="220.0" r="24"/><text class="vz-s vz-a" x="372.0" y="227.0" text-anchor="middle" font-size="21">2</text><circle class="vz-node vz-node--hit" cx="240.0" cy="352.0" r="24"/><text class="vz-s vz-a" x="240.0" y="359.0" text-anchor="middle" font-size="21">3</text><circle class="vz-node" cx="108.0" cy="220.0" r="24"/><text class="vz-s vz-a" x="108.0" y="227.0" text-anchor="middle" font-size="21">4</text><text class="vz-t vz-m" x="240" y="204" text-anchor="middle" font-size="16">step 6</text><text class="vz-t vz-a" x="240" y="228" text-anchor="middle" font-size="17">rewrites step 2</text><text class="vz-t vz-n" x="240" y="46" text-anchor="middle" font-size="19">Lost deal</text><text class="vz-t vz-n" x="372" y="272" text-anchor="middle" font-size="19">Real objection</text><text class="vz-t vz-n" x="240" y="408" text-anchor="middle" font-size="19">ICP model</text><text class="vz-t vz-n" x="108" y="272" text-anchor="middle" font-size="19">Next pass</text></svg></figure><div class="doc-list"><p class="stepline"><span class="sn">01</span><span>Re-read every lost deal from the week.</span></p><p class="stepline"><span class="sn">02</span><span>Name the real objection, not the first one offered.</span></p><p class="stepline"><span class="sn">03</span><span>Update the ICP model with what the loss taught you.</span></p><p class="stepline"><span class="sn">04</span><span>Run the next pass from the new model.</span></p></div></div>
+      <div class="note"><span>In one line</span><p>A loss is data for step 2.</p></div>
+    </div>
+  </section>
+  <section class="section doc doc--viz" id="guide-6">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="section-head">
+          <p class="doc-kicker">Part <b>06</b> of 06</p>
+          <h2>The rules</h2>
+          <p class="sub">Five rules hold the loop together.</p>
+        </div>
+        <span class="doc-count" aria-hidden="true">06<small>/ 06</small></span>
+      </header>
+      <div class="doc-body"><figure class="viz"><svg viewBox="0 0 480 320" role="img" aria-label="A single square labelled A tool, one step. Beside it, a ring of eight nodes labelled The loop, does the work."><defs><marker id="va-tool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B44A21"/></marker></defs><rect class="vz-box" x="74" y="64" width="100" height="100" rx="4"/><text class="vz-s vz-a" x="124" y="131" text-anchor="middle" font-size="46">1</text><text class="vz-t vz-n" x="124" y="214" text-anchor="middle" font-size="21">A tool</text><text class="vz-t vz-m" x="124" y="240" text-anchor="middle" font-size="16">one step</text><line class="vz-line" x1="250" y1="40" x2="250" y2="286"/><circle class="vz-line" cx="368" cy="114" r="72"/><circle class="vz-node vz-node--dot" cx="368.0" cy="42.0" r="9"/><circle class="vz-node vz-node--dot" cx="418.9" cy="63.1" r="9"/><circle class="vz-node vz-node--dot" cx="440.0" cy="114.0" r="9"/><circle class="vz-node vz-node--dot" cx="418.9" cy="164.9" r="9"/><circle class="vz-node vz-node--dot" cx="368.0" cy="186.0" r="9"/><circle class="vz-node vz-node--dot" cx="317.1" cy="164.9" r="9"/><circle class="vz-node vz-node--dot" cx="296.0" cy="114.0" r="9"/><circle class="vz-node vz-node--dot" cx="317.1" cy="63.1" r="9"/><path class="vz-acc" d="M410.3 172.2 A72 72 0 0 1 379.3 185.1" marker-end="url(#va-tool)"/><text class="vz-s vz-a" x="368" y="129" text-anchor="middle" font-size="42">8</text><text class="vz-t vz-n" x="368" y="214" text-anchor="middle" font-size="21">The loop</text><text class="vz-t vz-m" x="368" y="240" text-anchor="middle" font-size="16">does the work</text></svg></figure><div class="doc-list"><p class="stepline"><span class="sn">01</span><span>A tool is one step. The loop does the work.</span></p><p class="stepline"><span class="sn">02</span><span>Fit tells you who. Signals tell you when.</span></p><p class="stepline"><span class="sn">03</span><span>One channel for each tier.</span></p><p class="stepline"><span class="sn">04</span><span>Re-read every loss. Name the real objection.</span></p><p class="stepline"><span class="sn">05</span><span>Step 6 rewrites step 2.</span></p></div></div>
       <div class="note"><span>In one line</span><p>A tool is one step. The loop does the work.</p></div>
     </div>
   </section>
-  <footer class="closing" id="get">
+  <footer class="closing closing--bare" id="get">
     <div class="wrap">
       
         <blockquote class="quote">
           <p>A tool is one step. The loop does the work.</p>
           <footer>From the post that ships with this map.</footer>
         </blockquote>
-      <div class="faq"><details><summary>What are the eight parts?</summary><p>Market, ICP model, signals, scoring, activation, won and lost, CRM, reporting.</p></details><details><summary>Does it need a new tool?</summary><p>No. A tool is one step. The loop does the work.</p></details><details><summary>How often do I run it?</summary><p>One pass a week. Step 6 rewrites step 2.</p></details></div>
+      
       <div class="foot">
         <div class="who">
           <img src="../assets/brand/avatar.png" width="44" height="44" alt="">
@@ -337,6 +499,72 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
     new IntersectionObserver(function(entries){
       if(entries[0].isIntersecting&&!seen){seen=true;stats.querySelectorAll('[data-count]').forEach(run);}
     },{threshold:.35}).observe(stats);
+  }
+
+  // Section indicator in the nav: current part, title, ticks, and progress line.
+  var nav=document.querySelector('.nav');
+  var sec=nav?nav.querySelector('.nav-sec'):null;
+  if(sec){
+    var num=sec.querySelector('.ns-num'), of=sec.querySelector('.ns-of'),
+        name=sec.querySelector('.ns-name'), ticks=sec.querySelector('.ns-ticks');
+    var blocks=[].slice.call(document.querySelectorAll('main > section, main > footer'));
+    var guides=blocks.filter(function(b){return /^guide-\d+$/.test(b.id);});
+    var total=guides.length, pad=String(total).padStart?function(n){return String(n).padStart(2,'0');}:function(n){return (n<10?'0':'')+n;};
+    guides.forEach(function(){ticks.appendChild(document.createElement('i'));});
+    var items=blocks.map(function(b){
+      var m=/^guide-(\d+)$/.exec(b.id);
+      var h=b.querySelector('h2');
+      return {el:b, guide:m?parseInt(m[1],10):0, title:h?h.textContent.trim():''};
+    });
+    var lastKey='';
+    function update(){
+      var y=window.scrollY||document.documentElement.scrollTop;
+      var cur=null, marks=[];
+      items.forEach(function(it){marks.push(it.el.getBoundingClientRect().top+y);});
+      for(var i=0;i<items.length;i++){
+        if(marks[i]<=y+nav.offsetHeight+60)cur=items[i];
+      }
+      var key='hero';
+      if(cur&&cur.guide){key='g'+cur.guide;}
+      else if(cur&&(cur.el.id==='get'||cur.el.tagName==='FOOTER')){key='end';}
+      if(key!==lastKey){
+        lastKey=key;
+        if(cur&&cur.guide){
+          num.textContent=pad(cur.guide);
+          of.textContent='/ '+pad(total);
+          name.textContent=cur.title;
+          [].forEach.call(ticks.children,function(t,idx){
+            t.className=idx+1<cur.guide?'done':(idx+1===cur.guide?'on':'');
+          });
+          sec.classList.remove('is-end');
+          nav.classList.add('in-section');
+        }else if(key==='end'){
+          num.textContent='';
+          of.textContent='';
+          name.textContent='The close';
+          [].forEach.call(ticks.children,function(t){t.className='done';});
+          sec.classList.add('is-end');
+          nav.classList.add('in-section');
+        }else{
+          nav.classList.remove('in-section');
+        }
+      }
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+      nav.style.setProperty('--p',p.toFixed(4));
+    }
+    var ticking=false;
+    function onScroll(){
+      if(ticking)return;
+      ticking=true;
+      requestAnimationFrame(function(){ticking=false;update();});
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('load',update);
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){update();});}
+    update();
+    requestAnimationFrame(update);
   }
 })();
 </script>
