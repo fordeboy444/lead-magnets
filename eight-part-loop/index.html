@@ -7,6 +7,7 @@
 <meta name="description" content="The eight-part outbound loop. Eight parts. One weekly pass. The loop we ran for 15+ recruitment agencies. A free guide from SynargyLabs.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
+<meta name="magnet-form" content="slides">
 <link rel="canonical" href="https://fordeboy444.github.io/lead-magnets/eight-part-loop/">
 <meta property="og:title" content="The eight-part outbound loop">
 <meta property="og:description" content="The eight-part outbound loop. Eight parts. One weekly pass. The loop we ran for 15+ recruitment agencies. A free guide from SynargyLabs.">
@@ -205,6 +206,45 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 [data-enter="2"]{animation-delay:.13s}
 [data-enter="3"]{animation-delay:.21s}
 @keyframes enter{to{opacity:1;transform:none}}
+
+/* Inline guide: the lead magnet pages are the page. */
+.doc{flex-direction:column;align-items:stretch}
+.doc .wrap{flex:1;display:flex;flex-direction:column}
+.doc-list{margin-top:28px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:grid;grid-template-columns:64px minmax(140px,240px) 1fr;gap:20px;align-items:baseline;
+  padding:14px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .num{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
+.row .num.word{color:var(--muted)}
+.row h3{font:600 var(--t-h3)/1.25 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.row p{color:var(--muted);max-width:46ch}
+.stepline{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.stepline:first-child{border-top:1px solid var(--line)}
+.stepline::before{content:"";flex:0 0 18px;height:18px;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(3px)}
+.note{margin-top:22px}
+.note span{display:block;font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.02em}
+.note p{font:400 clamp(24px,2.2vw,32px)/1.2 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin-top:6px}
+.artifact--sheet{background:var(--alt)}
+.sheet{width:100%;height:100%;padding:30px 28px;display:flex;flex-direction:column;gap:10px;background:var(--alt)}
+.sheet .se{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.sheet .st{font:400 clamp(26px,2.6vw,34px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.sheet .ss{color:var(--muted);font-size:14px;line-height:1.45}
+.sheet ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.sheet li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.sheet li b{font-weight:500;color:var(--accent)}
+.sheet li em{font-style:normal;font-weight:600;display:block}
+.sheet li span{color:var(--muted);display:block;font-size:13px}
+@media (max-width:900px){
+  .row{grid-template-columns:48px 1fr;gap:6px 14px}
+  .row p{grid-column:2}
+  .doc-list{margin-top:20px}
+}
+@media (max-width:640px){
+  .stepline{font-size:16px}
+  .sheet{padding:18px 16px;gap:6px}
+  .sheet .st{font-size:24px}
+  .sheet li{padding:5px 0}
+}
 </style>
 </head>
 <body>
@@ -215,7 +255,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
       <img src="../assets/brand/synargylabs-mark.png" width="30" height="30" alt="">
       <span>SYNARGYLABS</span>
     </a>
-    <a class="btn btn--primary btn--sm" href="eight-part-loop.pdf" download="eight-part-loop.pdf"><span class="label-full">Download the map</span><span class="label-short">Get the map</span></a>
+    <a class="btn btn--primary btn--sm" href="eight-part-loop.pdf" download="eight-part-loop.pdf"><span class="label-full">Download resource</span><span class="label-short">Download</span></a>
   </div>
 </header>
 
@@ -227,8 +267,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
         <h1 data-enter="1">The <span class="nb">eight-part</span> outbound loop</h1>
         <p class="lead" data-enter="2">Eight parts. One weekly pass. The loop we ran for 15+ recruitment agencies.</p>
         <div class="actions" data-enter="3">
-          <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download the map</a>
-          <a class="text-link" href="#inside">See what's inside</a>
+          <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download resource</a>
         </div>
         <p class="fact" data-enter="3">8 parts · 1 weekly pass · 15+ agencies</p>
       </div>
@@ -236,31 +275,44 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
     </div>
   </section>
 
-  <section class="section" id="inside">
+  <section class="section doc" id="guide-1">
     <div class="wrap">
       <div class="section-head">
-        <h2>What's inside</h2>
-        <p class="sub">The map is short on purpose. Read the eight parts, then run the pass.</p>
+        <h2>The first four parts</h2>
+        <p class="sub">Who to work, and when the door opens.</p>
       </div>
-      <div class="cards"><article class="card"><span class="num">01</span><h3>The eight parts</h3><p>Market, ICP model, signals, scoring, activation, won and lost, CRM, reporting</p></article>
-<article class="card"><span class="num">02</span><h3>The weekly pass</h3><p>one run through the loop, in order</p></article>
-<article class="card"><span class="num">03</span><h3>The rules</h3><p>five lines that hold the loop together</p></article>
-<article class="card"><span class="num">04</span><h3>The loss loop</h3><p>how step 6 rewrites step 2</p></article></div>
+      <div class="doc-list"><div class="row"><span class="num">1</span><h3>Market</h3><p>The niche the agency knows best.</p></div><div class="row"><span class="num">2</span><h3>ICP model</h3><p>Company fit, the buyer, the seat holder.</p></div><div class="row"><span class="num">3</span><h3>Signals</h3><p>A role goes live, a round closes, a desk opens.</p></div><div class="row"><span class="num">4</span><h3>Scoring</h3><p>High, medium, and low priority.</p></div></div>
+      <div class="note"><span>In one line</span><p>Fit tells you who. Signals tell you when.</p></div>
     </div>
   </section>
-
-  <section class="section" id="method">
+  <section class="section doc" id="guide-2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The last four parts</h2>
+        <p class="sub">How the touch runs, and what each loss teaches.</p>
+      </div>
+      <div class="doc-list"><div class="row"><span class="num">5</span><h3>Activation</h3><p>One channel for each tier.</p></div><div class="row"><span class="num">6</span><h3>Won and lost</h3><p>Re-read every loss. Name the real objection.</p></div><div class="row"><span class="num">7</span><h3>CRM</h3><p>Every contact validated, deduped, enriched.</p></div><div class="row"><span class="num">8</span><h3>Reporting</h3><p>Inbound against outbound, sent against booked.</p></div></div>
+      <div class="note"><span>In one line</span><p>Step 6 rewrites step 2.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-3">
     <div class="wrap">
       <div class="section-head">
         <h2>The weekly pass</h2>
-        <p class="sub">One pass a week moves the loop. Step 6 rewrites step 2.</p>
+        <p class="sub">One pass a week moves the loop.</p>
       </div>
-      <div class="stats"><div class="stat"><b data-count="8">8</b><span>parts in the loop</span></div>
-<div class="stat"><b data-count="1">1</b><span>weekly pass</span></div>
-<div class="stat"><b data-count="15">15</b><span>recruitment agencies</span></div></div>
-      <div class="steps"><div class="step"><span class="num">01</span><h3>Target the list</h3><p>Market, ICP model, signals, scoring. Fit tells you who; signals tell you when.</p></div>
-<div class="step"><span class="num">02</span><h3>Activate the tier</h3><p>One channel for each tier. Every contact validated, deduped, enriched.</p></div>
-<div class="step"><span class="num">03</span><h3>Re-read the loss</h3><p>Name the real objection, then rewrite the ICP model.</p></div></div>
+      <div class="doc-list"><p class="stepline">Scan for signals: a role goes live, a round closes, a desk opens.</p><p class="stepline">Rescore the list into high, medium, and low priority.</p><p class="stepline">Activate each tier on its channel.</p><p class="stepline">Validate, dedupe, and enrich every contact in the CRM.</p><p class="stepline">Report inbound against outbound. Report sent against booked.</p><p class="stepline">Re-read every loss. Name the real objection. Rewrite step 2.</p></div>
+      <div class="note"><span>In one line</span><p>Step 6 rewrites step 2.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-4">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The rules</h2>
+        <p class="sub">Five rules hold the loop together.</p>
+      </div>
+      <div class="doc-list"><p class="stepline">A tool is one step. The loop does the work.</p><p class="stepline">Fit tells you who. Signals tell you when.</p><p class="stepline">One channel for each tier.</p><p class="stepline">Re-read every loss. Name the real objection.</p><p class="stepline">Step 6 rewrites step 2.</p></div>
+      <div class="note"><span>In one line</span><p>A tool is one step. The loop does the work.</p></div>
     </div>
   </section>
   <footer class="closing" id="get">
@@ -272,7 +324,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
         </blockquote>
       <div class="faq"><details><summary>What are the eight parts?</summary><p>Market, ICP model, signals, scoring, activation, won and lost, CRM, reporting.</p></details><details><summary>Does it need a new tool?</summary><p>No. A tool is one step. The loop does the work.</p></details><details><summary>How often do I run it?</summary><p>One pass a week. Step 6 rewrites step 2.</p></details></div>
       <div class="close-actions">
-        <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download the map</a>
+        <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download resource</a>
         <span class="keyword">Comment "SYSTEM" on LinkedIn. Reply "SYSTEM" on X.</span>
       </div>
       <div class="foot">
@@ -288,7 +340,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 </main>
 
 <div class="actionbar">
-  <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download the map</a>
+  <a class="btn btn--primary" href="eight-part-loop.pdf" download="eight-part-loop.pdf">Download resource</a>
 </div>
 <script>
 (function(){
