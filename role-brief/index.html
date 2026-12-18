@@ -65,9 +65,9 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .btn svg{width:16px;height:16px}
 
 /* Hero */
-.hero{min-height:100svh;padding:calc(var(--nav) + 96px) 0 64px;display:flex;align-items:flex-start}
-.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-.hero-copy{grid-column:1 / span 6;padding-top:8px}
+.hero{min-height:100svh;padding:calc(var(--nav) + 96px) 0 64px;display:flex;align-items:stretch}
+.hero-grid{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;gap:24px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;padding-top:8px}
 .eyebrow{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;
   letter-spacing:.02em;color:var(--accent);margin-bottom:18px}
 h1{font:400 var(--t-h1)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
@@ -77,7 +77,7 @@ h1{font:400 var(--t-h1)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.02
 .text-link{display:inline-flex;align-items:center;min-height:46px;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
   transition:background-size .25s var(--ease);padding-bottom:2px}
 .text-link:hover{background-size:100% 1px}
-.fact{margin-top:22px;color:var(--muted);font-size:var(--t-small)}
+.fact{margin-top:auto;padding-top:22px;color:var(--muted);font-size:var(--t-small)}
 .artifact{grid-column:8 / span 5;margin:0;border:1px solid var(--line);border-radius:var(--r-lg);
   overflow:hidden;background:var(--alt);aspect-ratio:4/5;max-height:calc(100svh - var(--nav) - 120px)}
 .artifact img{width:100%;height:100%;object-fit:contain;object-position:top center;background:var(--alt);
@@ -140,15 +140,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 .links a:hover{border-color:var(--accent)}
 .legal{width:100%;color:var(--muted);font-size:var(--t-label);padding-top:8px}
 
-/* Phone action bar */
-.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--alt);
-  border-top:1px solid var(--line)}
-.actionbar .btn{width:100%}
-
 @media (max-width:1023px){
-  .hero-copy{grid-column:1 / span 7}
-  .artifact{grid-column:8 / span 5;max-height:calc(100svh - var(--nav) - 144px)}
   .cards{gap:20px}
   .card{padding:24px}
 }
@@ -156,11 +148,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
   :root{--nav:64px;--padt:96px;--padb:56px}
   .section,.closing{min-height:auto;padding-top:var(--padt);padding-bottom:var(--padb)}
   .hero{padding-top:calc(var(--nav) + 64px)}
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .hero-copy,.artifact{grid-column:1}
   h1{max-width:16ch}
-  .artifact{max-height:620px;aspect-ratio:auto;height:clamp(300px,calc(100svh - 560px),620px)}
-  .artifact img{object-fit:cover}
   .cards{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr;gap:26px}
   .steps{grid-template-columns:1fr;gap:26px}
@@ -177,8 +165,6 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
   .btn{width:100%}
   .btn--sm{width:auto}
   .brand span{font-size:16px}
-  .artifact{height:282px}
-  .artifact img{object-fit:cover}
   .label-full{display:none}
   .label-short{display:inline}
   .stats{grid-template-columns:repeat(3,1fr);gap:12px}
@@ -192,10 +178,7 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
   .stat b{font-size:38px}
   .steps{margin-top:32px}
   .close-actions .btn{width:100%}
-  .actionbar.is-on{display:block}
-  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .foot{flex-direction:column;gap:20px}
-  body.is-bar{--padb:96px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -266,12 +249,8 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
         <p class="eyebrow" data-enter="1">FREE BRIEF</p>
         <h1 data-enter="1">The <span class="nb">one-page</span> role brief</h1>
         <p class="lead" data-enter="2">Six lines. One page. Every role.</p>
-        <div class="actions" data-enter="3">
-          <a class="btn btn--primary" href="role-brief.pdf" download="role-brief.pdf">Download resource</a>
-        </div>
-        <p class="fact" data-enter="3">6 lines · 1 page · 6 agent runs</p>
+        <p class="fact" data-enter="2">6 lines · 1 page · 6 agent runs</p>
       </div>
-      <figure class="artifact"><img src="preview.png" width="900" height="1125" alt="First page of The one-page role brief"></figure>
     </div>
   </section>
 
@@ -315,7 +294,6 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
       <div class="faq"><details><summary>What is in the page?</summary><p>Six lines per role. Signal, company, problem, buyer, proof, line.</p></details><details><summary>Who writes the page?</summary><p>A recruiter writes line 3 and line 6. The agent drafts the rest.</p></details><details><summary>Is it a software tool?</summary><p>No. It is a one-page brief that feeds the agent runs.</p></details></div>
       <div class="close-actions">
         <a class="btn btn--primary" href="role-brief.pdf" download="role-brief.pdf">Download resource</a>
-        <span class="keyword">Comment "BRIEF" on LinkedIn. Reply "BRIEF" on X.</span>
       </div>
       <div class="foot">
         <div class="who">
@@ -323,25 +301,13 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
           <div><b>Tariq Forde</b><span>Founder, SynargyLabs</span></div>
         </div>
         <nav class="links" aria-label="Author links"><a href="https://www.linkedin.com/in/tariq-forde-94ba062a3/" rel="me">LinkedIn</a><a href="https://x.com/synargylabs_X" rel="me">X</a><a href="../">All resources</a></nav>
-        <p class="legal">Tariq Forde · SynargyLabs · Free to share, not to resell.</p>
       </div>
     </div>
   </footer>
 </main>
 
-<div class="actionbar">
-  <a class="btn btn--primary" href="role-brief.pdf" download="role-brief.pdf">Download resource</a>
-</div>
 <script>
 (function(){
-  // The phone bar waits until the hero action has left the screen.
-  var bar=document.querySelector('.actionbar');
-  var heroBtn=document.querySelector('.hero .btn--primary');
-  if(bar&&heroBtn&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      bar.classList.toggle('is-on',!entries[0].isIntersecting);
-    },{rootMargin:'-72px 0px 0px 0px'}).observe(heroBtn);
-  }
   // One dealt moment: the figures count once, then rest.
   var stats=document.querySelector('.stats');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
