@@ -123,7 +123,8 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
 .faq p{padding:0 0 12px;color:var(--muted);max-width:60ch}
 
 /* Close */
-.closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:space-between}
+.closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column}
+.closing .wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .quote{max-width:26ch}
 .quote p{font:400 clamp(38px,4.4vw,64px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
 .quote footer{margin-top:18px;color:var(--muted);font-size:var(--t-small)}
@@ -292,9 +293,6 @@ h2{font:400 var(--t-h2)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.0
           <footer>The first rule in the brief.</footer>
         </blockquote>
       <div class="faq"><details><summary>What is in the page?</summary><p>Six lines per role. Signal, company, problem, buyer, proof, line.</p></details><details><summary>Who writes the page?</summary><p>A recruiter writes line 3 and line 6. The agent drafts the rest.</p></details><details><summary>Is it a software tool?</summary><p>No. It is a one-page brief that feeds the agent runs.</p></details></div>
-      <div class="close-actions">
-        <a class="btn btn--primary" href="role-brief.pdf" download="role-brief.pdf">Download resource</a>
-      </div>
       <div class="foot">
         <div class="who">
           <img src="../assets/brand/avatar.png" width="44" height="44" alt="">
