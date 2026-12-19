@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your first 5 customers in 10 steps</title>
+<meta name="description" content="Your first 5 customers in 10 steps. A 10-step playbook from Alex Hormozi. No ads, no funnels, no audience. A free guide from SynargyLabs.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="magnet-form" content="slides">
+<link rel="canonical" href="https://fordeboy444.github.io/lead-magnets/first-five-customers/">
+<meta property="og:title" content="Your first 5 customers in 10 steps">
+<meta property="og:description" content="Your first 5 customers in 10 steps. A 10-step playbook from Alex Hormozi. No ads, no funnels, no audience. A free guide from SynargyLabs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fordeboy444.github.io/lead-magnets/first-five-customers/">
+<meta property="og:image" content="https://fordeboy444.github.io/lead-magnets/first-five-customers/preview.png">
+<meta name="theme-color" content="#0C0A09">
+<link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/InstrumentSans-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --ground:#0C0A09;--alt:#141416;--ink:#F6F2EE;--muted:#A39B96;--accent:#FF5A1F;
+  --line:#2A2624;--dark:#0A0A0B;--white:#FFFFFF;
+  --nav:72px;--padt:120px;--padb:72px;--gut:clamp(24px,5vw,80px);--wrap:1200px;
+  --t-h1:clamp(42px,5.2vw,76px);--t-h2:clamp(30px,3.4vw,48px);--t-h3:clamp(20px,1.6vw,24px);
+  --t-lead:20px;--t-body:16px;--t-small:14px;--t-label:13px;
+  --r-sm:6px;--r-md:8px;--r-lg:12px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:400 var(--t-body)/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,figure,blockquote{margin:0}
+.wrap{width:calc(100% - 2 * var(--gut));max-width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ink);color:var(--white);
+  padding:12px 18px;border-radius:var(--r-sm);font-weight:600}
+.skip:focus{left:24px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:10;background:var(--ground);
+  border-bottom:1px solid var(--line)}
+.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;
+  width:calc(var(--p,0)*100%);background:var(--accent);pointer-events:none}
+.nav-in{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-sec{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;
+  visibility:hidden;white-space:nowrap}
+.nav.in-section .nav-sec{visibility:visible}
+.ns-counter{display:flex;align-items:baseline;gap:5px}
+.ns-num{font:600 24px/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.ns-of{font:500 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted)}
+.ns-name{font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);
+  padding-left:12px;border-left:1px solid var(--line);overflow:hidden;text-overflow:ellipsis}
+.nav-sec.is-end .ns-name{border-left:0;padding-left:0}
+.ns-ticks{display:flex;gap:5px;margin-left:6px}
+.ns-ticks i{display:block;width:16px;height:3px;border-radius:1px;background:var(--line)}
+.ns-ticks i.done{background:var(--ink)}
+.ns-ticks i.on{background:var(--accent)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.label-short{display:none}
+.brand img{width:30px;height:30px;border-radius:var(--r-sm)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+  padding:0 24px;border:1px solid transparent;border-radius:var(--r-md);
+  font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+.btn--primary{background:var(--accent);color:#0A0A0B}
+.btn--primary:hover{background:#FF7F45;transform:translateY(-1px)}
+.btn--primary:active{transform:translateY(1px) scale(.995)}
+.btn--sm{min-height:46px;padding:0 18px;font-size:15px}
+.btn svg{width:16px;height:16px}
+
+/* Hero */
+.hero{min-height:100svh;padding:calc(var(--nav) + 96px) 0 64px;display:flex;align-items:stretch}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr;gap:32px;align-items:stretch}
+.hero-copy{grid-column:1 / span 6;display:flex;flex-direction:column;padding-top:8px}
+.hero-copy:only-child{grid-column:1 / -1}
+.loop-figure{grid-column:7 / span 6;margin:0;align-self:center;min-width:0}
+.loop-figure svg{display:block;width:100%;height:auto;max-height:calc(100svh - var(--nav) - 190px)}
+.eyebrow{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;
+  letter-spacing:.02em;color:var(--accent);margin-bottom:18px}
+h1{font:600 var(--t-h1)/.98 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.lead{margin-top:24px;max-width:46ch;color:var(--muted);font-size:var(--t-lead);line-height:1.5}
+.actions{margin-top:32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nb{white-space:nowrap}
+.text-link{display:inline-flex;align-items:center;min-height:46px;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
+  transition:background-size .25s var(--ease);padding-bottom:2px}
+.text-link:hover{background-size:100% 1px}
+.fact{margin-top:auto;padding-top:22px;color:var(--muted);font-size:var(--t-small)}
+.artifact{grid-column:8 / span 5;margin:0;border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;background:var(--alt);aspect-ratio:4/5;max-height:calc(100svh - var(--nav) - 120px)}
+.artifact img{width:100%;height:100%;object-fit:contain;object-position:top center;background:var(--alt);
+  transition:transform .5s var(--ease)}
+.artifact:hover img{transform:scale(1.02)}
+
+/* Sections */
+.section{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;align-items:flex-start}
+.section-head{max-width:64ch}
+h2{font:600 var(--t-h2)/1.04 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:18px;color:var(--muted);max-width:54ch}
+.cards{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{padding:28px 28px 30px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--alt);
+  transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .num{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
+.card h3{font:600 var(--t-h3)/1.3 "Instrument Sans",system-ui,sans-serif;margin-top:14px;letter-spacing:-.01em}
+.card p{margin-top:8px;color:var(--muted);max-width:40ch}
+#inside{flex-direction:column;align-items:stretch}
+#inside .wrap{flex:1;display:flex;flex-direction:column}
+#inside .cards{flex:1}
+#inside .card{display:flex;flex-direction:column;justify-content:space-between}
+
+/* Method */
+.stats{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.stat b{display:block;font:600 clamp(44px,4.6vw,64px)/1 "Instrument Sans",system-ui,sans-serif;
+  letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:var(--t-small);max-width:22ch}
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{padding-top:18px;border-top:2px solid var(--ink)}
+.step .num{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent)}
+.step h3{font:600 var(--t-h3)/1.3 "Instrument Sans",system-ui,sans-serif;margin-top:12px}
+.step p{margin-top:8px;color:var(--muted);max-width:34ch}
+
+/* FAQ */
+.faq{margin-top:28px;border-top:1px solid var(--line);max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:12px 0;cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted)}
+.faq details[open] summary::after{content:"3"}
+.faq p{padding:0 0 12px;color:var(--muted);max-width:60ch}
+
+/* Close */
+.closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column}
+.closing:not(.closing--bare){padding:calc(var(--nav) + 34px) 0 40px}
+.closing:not(.closing--bare) .quote p{font-size:clamp(32px,3.3vw,48px)}
+.closing:not(.closing--bare) .faq{margin-top:18px}
+.closing:not(.closing--bare) .foot{padding-top:18px}
+.closing .wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.quote{max-width:26ch}
+.quote p{font:600 clamp(34px,4vw,58px)/1.06 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.closing--bare .quote{margin-block:auto;max-width:22ch}
+.closing--bare .quote p{font-size:clamp(44px,5.4vw,86px)}
+.quote footer{margin-top:18px;color:var(--muted);font-size:var(--t-small)}
+.close-actions{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.keyword{color:var(--muted);font-size:var(--t-small)}
+.foot{border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:32px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-weight:600}
+.who span{color:var(--muted);font-size:var(--t-small)}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:var(--t-small)}
+.links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.links a:hover{border-color:var(--accent)}
+.legal{width:100%;color:var(--muted);font-size:var(--t-label);padding-top:8px}
+
+@media (max-width:1023px){
+  .cards{gap:20px}
+  .card{padding:24px}
+}
+@media (max-width:900px){
+  :root{--nav:64px;--padt:96px;--padb:56px}
+  .section,.closing{min-height:auto;padding-top:var(--padt);padding-bottom:var(--padb)}
+  .hero{padding-top:calc(var(--nav) + 64px)}
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .hero-copy{grid-column:auto}
+  .loop-figure{grid-column:auto;padding-top:8px}
+  .loop-figure svg{max-height:300px}
+  h1{max-width:16ch}
+  .cards{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:26px}
+  .ns-ticks{display:none}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+  .step .num{grid-row:1 / span 2}
+  .step h3,.step p{margin-top:0}
+  .step h3{grid-column:2}
+  .step p{grid-column:2}
+}
+@media (max-width:640px){
+  :root{--nav:56px;--padt:80px;--padb:96px}
+  .hero{padding-top:calc(var(--nav) + 44px);padding-bottom:44px}
+  .loop-figure svg{max-height:250px}
+  .actions{gap:10px}
+  .btn{width:100%}
+  .btn--sm{width:auto}
+  .nav-sec{gap:6px}
+  .ns-name{display:none}
+  .brand span{font-size:16px}
+  .label-full{display:none}
+  .label-short{display:inline}
+  .stats{grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat b{font-size:38px}
+  .stat span{font-size:13px}
+  h1{font-size:clamp(38px,11vw,52px);letter-spacing:-.02em}
+  .lead{font-size:18px;margin-top:20px}
+  .cards{grid-template-columns:1fr;margin-top:32px}
+  .card{padding:22px}
+  .stats{grid-template-columns:repeat(3,1fr);padding:26px 0;margin-top:32px;gap:12px}
+  .stat b{font-size:38px}
+  .steps{margin-top:32px}
+  .close-actions .btn{width:100%}
+  .foot{flex-direction:column;gap:20px}
+}
+@media (max-width:360px){
+  .nav-sec{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero [data-enter]{opacity:1!important;transform:none!important}
+}
+/* The hero enters once on load. Nothing enters on scroll. */
+[data-enter]{opacity:0;transform:translateY(18px);animation:enter .7s var(--ease) .05s both}
+[data-enter="2"]{animation-delay:.13s}
+[data-enter="3"]{animation-delay:.21s}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* Inline guide: the lead magnet slides are the page. */
+.doc{flex-direction:column;align-items:stretch}
+.doc .wrap{flex:1;display:flex;flex-direction:column}
+.doc-head{display:flex;flex-direction:column;gap:8px;padding-bottom:24px;border-bottom:1px solid var(--ink)}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.doc-main{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.doc-main .section-head{flex:1 1 auto;min-width:0}
+.slide-dl{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;
+  border:1px solid var(--line);border-radius:var(--r-md);background:var(--alt);color:var(--ink);
+  font:500 14px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap;
+  transition:border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+.slide-dl:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.slide-dl:active{transform:translateY(1px)}
+.slide-dl svg{width:15px;height:15px;flex:none}
+.doc-kicker{font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);
+  letter-spacing:.02em}
+.doc-kicker b{color:var(--accent);font-weight:500}
+.doc-count{font:600 clamp(42px,4vw,58px)/.9 "Instrument Sans",system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em;
+  white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.doc-count small{font:400 15px/1 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.doc-list{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:grid;grid-template-columns:100px minmax(150px,250px) 1fr;gap:8px 24px;
+  align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .num{font:600 clamp(26px,2.5vw,38px)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.row .num.word{color:var(--muted);font-size:clamp(22px,2vw,30px)}
+.row h3{font:600 clamp(20px,1.7vw,25px)/1.25 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.row p{color:var(--muted);font-size:clamp(16px,1.25vw,18px);line-height:1.5;max-width:56ch}
+.stepline{flex:1;display:grid;grid-template-columns:28px 20px 1fr;gap:16px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.35vw,20px);line-height:1.4}
+.stepline:last-child{border-bottom:0}
+.stepline .sn{font:500 var(--t-label)/1 "Instrument Sans",system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.stepline::before{content:"";width:20px;height:20px;border:1.5px solid var(--ink);border-radius:2px}
+.note{padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:var(--alt);display:grid;
+  grid-template-columns:150px 1fr;gap:10px 24px;align-items:center}
+.note span{display:block;font:500 var(--t-label)/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.02em}
+.note p{font:600 clamp(20px,1.9vw,27px)/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em}
+/* Page diagrams: a guide page with a "viz" key shows the drawing beside its list. */
+.doc--viz{padding-top:calc(var(--nav) + 40px);padding-bottom:48px}
+.doc--viz .doc-head{padding-bottom:20px}
+.doc--viz .doc-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);
+  gap:clamp(24px,3vw,48px);align-items:center;min-height:0}
+.viz{margin:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.viz svg{display:block;width:100%;height:auto;max-height:min(54vh,480px)}
+.vz-t{font-family:"Instrument Sans",system-ui,sans-serif;fill:#F6F2EE}
+.vz-s{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;fill:#F6F2EE}
+.vz-m{fill:#A39B96}
+.vz-a{fill:#FF5A1F}
+.vz-n{font-weight:600}
+.vz-box{fill:#141416;stroke:#2A2624;stroke-width:1.5}
+.vz-box--acc{fill:#141416;stroke:#FF5A1F;stroke-width:1.8}
+.vz-ink{stroke:#F6F2EE;fill:none;stroke-width:1.5}
+.vz-line{stroke:#2A2624;fill:none;stroke-width:1.5}
+.vz-acc{stroke:#FF5A1F;fill:none;stroke-width:1.8}
+.vz-mline{stroke:#A39B96;fill:none;stroke-width:1.4}
+.vz-dash{stroke-dasharray:4 5}
+.vz-node{fill:#141416;stroke:#F6F2EE;stroke-width:1.5}
+.vz-node--hit{stroke:#FF5A1F;stroke-width:1.9}
+.vz-node--dot{stroke-width:1.4}
+.doc--viz .doc-list{min-width:0}
+.doc--viz .row{flex:none;grid-template-columns:54px 1fr;gap:1px 14px;align-items:start;
+  padding:clamp(8px,1.4vh,16px) 0}
+.doc--viz .row .num{grid-row:1 / span 2;font-size:clamp(25px,2.4vw,38px);line-height:1.15}
+.doc--viz .row .num.word{font-size:clamp(17px,1.5vw,24px);padding-top:3px}
+.doc--viz .row h3{font-size:clamp(18px,1.55vw,23px);line-height:1.2}
+.doc--viz .row p{grid-column:2;font-size:clamp(14px,1.1vw,16.5px);line-height:1.42;max-width:48ch}
+.doc--viz .stepline{flex:none;grid-template-columns:24px 18px 1fr;gap:12px;
+  padding:clamp(8px,1.3vh,15px) 0;font-size:clamp(14px,1.15vw,17px);line-height:1.38}
+.doc--viz .stepline::before{width:18px;height:18px}
+@media (max-height:800px) and (min-width:901px){
+  .doc--viz{padding-top:calc(var(--nav) + 20px);padding-bottom:24px}
+  .doc--viz .doc-head{padding-bottom:12px;gap:4px}
+  .doc--viz .sub{margin-top:10px}
+  .doc--viz .row{padding:6px 0}
+  .doc--viz .row h3{font-size:clamp(17px,1.45vw,20px)}
+  .doc--viz .row p{font-size:14.5px;line-height:1.34}
+  .doc--viz .note{padding-top:12px}
+  .doc--viz .note p{font-size:clamp(21px,2vw,26px)}
+}
+@media (max-width:900px){
+  .row{flex:none;grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .row .num{grid-row:1 / span 2;align-self:start}
+  .row p{grid-column:2}
+  .stepline{flex:none;padding:14px 0}
+  .note{grid-template-columns:150px 1fr}
+  .doc-count{font-size:44px}
+  .doc--viz{padding-top:var(--padt);padding-bottom:var(--padb)}
+  .doc--viz .doc-head{padding-bottom:24px}
+  .doc--viz .doc-body{grid-template-columns:1fr;gap:24px}
+  .viz svg{max-height:360px}
+  .doc--viz .row{grid-template-columns:72px 1fr;gap:4px 16px;padding:18px 0}
+  .doc--viz .row .num{font-size:34px}
+  .doc--viz .row .num.word{font-size:22px;padding-top:0}
+  .doc--viz .row h3{font-size:22px;line-height:1.25}
+  .doc--viz .row p{font-size:16px;line-height:1.5}
+  .doc--viz .stepline{grid-template-columns:24px 20px 1fr;gap:14px;padding:14px 0;
+    font-size:18px;line-height:1.4}
+  .doc--viz .stepline::before{width:20px;height:20px}
+}
+@media (max-width:640px){
+  .doc-head{gap:6px;padding-bottom:18px}
+  .doc-top{gap:10px}
+  .doc-main{gap:12px}
+  .slide-dl{min-height:38px;padding:0 12px;font-size:13px}
+  .doc-count{font-size:38px}
+  .doc-count small{font-size:13px}
+  .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .row .num{font-size:28px}
+  .row .num.word{font-size:20px}
+  .note{grid-template-columns:1fr;gap:6px}
+  .stepline{font-size:16px;grid-template-columns:20px 18px 1fr;gap:12px;padding:14px 0}
+  .stepline::before{width:18px;height:18px}
+  .doc--viz .row{grid-template-columns:52px 1fr;gap:4px 12px}
+  .doc--viz .row .num{font-size:28px}
+  .doc--viz .row .num.word{font-size:20px}
+  .doc--viz .stepline{grid-template-columns:20px 18px 1fr;gap:12px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../">
+      <img src="../assets/brand/synargylabs-mark.png" width="30" height="30" alt="">
+      <span>SYNARGYLABS</span>
+    </a>
+    <span class="nav-sec" aria-hidden="true"><span class="ns-counter"><b class="ns-num"></b><span class="ns-of"></span></span><span class="ns-name"></span><span class="ns-ticks"></span></span>
+    <a class="btn btn--primary btn--sm" href="guide.pdf" download="guide.pdf"><span class="label-full">Download resource</span><span class="label-short">Download</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-enter="1">FREE PLAYBOOK</p>
+        <h1 data-enter="1">Your first 5 customers in 10 steps</h1>
+        <p class="lead" data-enter="2">A 10-step playbook from Alex Hormozi. No ads, no funnels, no audience.</p>
+        <p class="fact" data-enter="2">10 steps · 5 customers · 1 list</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section doc" id="guide-1">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>01</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-01.png" download="first-five-customers-slide-01.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Build a list and start sending</h2>
+            <p class="sub">Three lists, one platform, one real detail, and 100 messages a day.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">01<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num">1</span><h3>List</h3><p>Pull contacts from email, social DMs and your phone.</p></div><div class="row"><span class="num">2</span><h3>Platform</h3><p>Start with the list that has the most people.</p></div><div class="row"><span class="num">3</span><h3>Personalize</h3><p>Spend 30 seconds. Use one thing you know about them.</p></div><div class="row"><span class="num">4</span><h3>Volume</h3><p>Reach out to 100 people every single day.</p></div></div>
+      <div class="note"><span>In one line</span><p>Everything must be hard before it can be easy.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-2">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>02</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-02.png" download="first-five-customers-slide-02.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Warm the reply with ACA</h2>
+            <p class="sub">When they reply, use three moves: acknowledge, compliment, ask.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">02<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num word">A</span><h3>Acknowledge</h3><p>Name the thing you saw on their profile.</p></div><div class="row"><span class="num word">C</span><h3>Compliment</h3><p>Say why it is impressive. Mean it.</p></div><div class="row"><span class="num word">A</span><h3>Ask</h3><p>Tie the ask to the compliment. Lead to your service.</p></div></div>
+      <div class="note"><span>In one line</span><p>It sounds like selling. It is talking to a human.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-3">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>03</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-03.png" download="first-five-customers-slide-03.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Invite their friends</h2>
+            <p class="sub">Do not sell. Ask for a favour as a friend.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">03<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num word">Ask</span><h3>The question</h3><p>Do you know anyone struggling with [problem]?</p></div><div class="row"><span class="num word">Offer</span><h3>The case study</h3><p>I am taking on 5 case studies for free for testimonials.</p></div><div class="row"><span class="num word">No</span><h3>The turn</h3><p>If they say no: does anyone you hate come to mind?</p></div><div class="row"><span class="num word">Short</span><h3>The one line</h3><p>I help [type] get [outcome] in [time] without [sacrifice].</p></div></div>
+      <div class="note"><span>In one line</span><p>You ask for a favour. You do not ask them to buy.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-4">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>04</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-04.png" download="first-five-customers-slide-04.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Give it away free</h2>
+            <p class="sub">Make the easiest offer in the world to say yes to.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">04<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num">1</span><h3>Use it</h3><p>They actually use the service or the product.</p></div><div class="row"><span class="num">2</span><h3>Give feedback</h3><p>They tell you what is wrong so you can fix it.</p></div><div class="row"><span class="num">3</span><h3>Leave a review</h3><p>A killer review, if you think it deserves one.</p></div><div class="row"><span class="num word">Why</span><h3>Why free</h3><p>More reps, better feedback, lower barrier to yes.</p></div><div class="row"><span class="num word">Cap</span><h3>Five slots</h3><p>Take five case studies. That is all you can handle.</p></div></div>
+      <div class="note"><span>In one line</span><p>Free is not free. They pay with time, effort and a review.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-5">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>05</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-05.png" download="first-five-customers-slide-05.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Repeat, then charge</h2>
+            <p class="sub">Go back to the top of the list. Start charging when referrals arrive.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">05<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num">8</span><h3>Repeat</h3><p>Run the list again. Referrals give you free leads.</p></div><div class="row"><span class="num">9</span><h3>Charge</h3><p>Swap free for 80% off for the next five. Then 60, 40, 20, full price.</p></div><div class="row"><span class="num word">No</span><h3>Ask why</h3><p>A no to free hides a cost. Remove it and charge more.</p></div><div class="row"><span class="num word">Cap</span><h3>Capacity</h3><p>Fill every slot. True scarcity lets you raise the price.</p></div></div>
+      <div class="note"><span>In one line</span><p>Referrals are the signal that you are good enough to charge.</p></div>
+    </div>
+  </section>
+  <section class="section doc" id="guide-6">
+    <div class="wrap">
+      <header class="doc-head">
+        <div class="doc-top">
+          <p class="doc-kicker">Part <b>06</b> of 06</p>
+          <a class="slide-dl" href="slides/slide-06.png" download="first-five-customers-slide-06.png"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12"/></svg><span>Download slide</span></a>
+        </div>
+        <div class="doc-main">
+          <div class="section-head">
+            <h2>Keep them warm</h2>
+            <p class="sub">Check in like a human being. Provide value on a regular basis.</p>
+          </div>
+          <span class="doc-count" aria-hidden="true">06<small>/ 06</small></span>
+        </div>
+      </header>
+      <div class="doc-list"><div class="row"><span class="num">10</span><h3>Check in</h3><p>Check in like a human. Give value. Deposit goodwill.</p></div><div class="row"><span class="num">1</span><h3>Reviews</h3><p>Free customers leave reviews that win your next customers.</p></div><div class="row"><span class="num">2</span><h3>Referrals</h3><p>They send people who want the same result.</p></div><div class="row"><span class="num">3</span><h3>Upgrade</h3><p>They may move from free to paying.</p></div><div class="row"><span class="num word">Math</span><h3>The numbers</h3><p>Reach 3,000 people with a free offer. Expect about 5 yeses.</p></div></div>
+      <div class="note"><span>In one line</span><p>Don&#x27;t think short. Think long and you&#x27;ll make long money.</p></div>
+    </div>
+  </section>
+  <footer class="closing" id="get">
+    <div class="wrap">
+      
+        <blockquote class="quote">
+          <p>“Don&#x27;t think short. Think long and you&#x27;ll make long money.”</p>
+          <footer>Alex Hormozi · Watch this to get your first 5 customers (2023)</footer>
+        </blockquote>
+      <div class="faq"><details><summary>How many people do I message a day?</summary><p>Step 4: reach out to 100 people every single day.</p></details><details><summary>What is the free offer?</summary><p>Step 7: a free case study for your first five customers.</p></details><details><summary>When do I start charging?</summary><p>Step 9: when people start referring others to you.</p></details></div>
+      <div class="foot">
+        <div class="who">
+          <img src="../assets/brand/avatar.png" width="44" height="44" alt="">
+          <div><b>Tariq Forde</b><span>Founder, SynargyLabs</span></div>
+        </div>
+        <nav class="links" aria-label="Author links"><a href="https://www.linkedin.com/in/tariq-forde-94ba062a3/" rel="me">LinkedIn</a><a href="https://x.com/synargylabs_X" rel="me">X</a><a href="../">All resources</a></nav>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // One dealt moment: the figures count once, then rest.
+  var stats=document.querySelector('.stats');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el){
+    var target=parseInt(el.getAttribute('data-count'),10);
+    if(reduce||!target){el.textContent=String(target||el.textContent);return;}
+    var start=null;
+    function tick(t){
+      if(!start)start=t;
+      var p=Math.min(1,(t-start)/900);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=String(Math.round(target*eased));
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(stats&&'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting&&!seen){seen=true;stats.querySelectorAll('[data-count]').forEach(run);}
+    },{threshold:.35}).observe(stats);
+  }
+
+  // Section indicator in the nav: current part, title, ticks, and progress line.
+  var nav=document.querySelector('.nav');
+  var sec=nav?nav.querySelector('.nav-sec'):null;
+  if(sec){
+    var num=sec.querySelector('.ns-num'), of=sec.querySelector('.ns-of'),
+        name=sec.querySelector('.ns-name'), ticks=sec.querySelector('.ns-ticks');
+    var blocks=[].slice.call(document.querySelectorAll('main > section, main > footer'));
+    var guides=blocks.filter(function(b){return /^guide-\d+$/.test(b.id);});
+    var total=guides.length, pad=String(total).padStart?function(n){return String(n).padStart(2,'0');}:function(n){return (n<10?'0':'')+n;};
+    guides.forEach(function(){ticks.appendChild(document.createElement('i'));});
+    var items=blocks.map(function(b){
+      var m=/^guide-(\d+)$/.exec(b.id);
+      var h=b.querySelector('h2');
+      return {el:b, guide:m?parseInt(m[1],10):0, title:h?h.textContent.trim():''};
+    });
+    var lastKey='';
+    function update(){
+      var y=window.scrollY||document.documentElement.scrollTop;
+      var cur=null, marks=[];
+      items.forEach(function(it){marks.push(it.el.getBoundingClientRect().top+y);});
+      for(var i=0;i<items.length;i++){
+        if(marks[i]<=y+nav.offsetHeight+60)cur=items[i];
+      }
+      var key='hero';
+      if(cur&&cur.guide){key='g'+cur.guide;}
+      else if(cur&&(cur.el.id==='get'||cur.el.tagName==='FOOTER')){key='end';}
+      if(key!==lastKey){
+        lastKey=key;
+        if(cur&&cur.guide){
+          num.textContent=pad(cur.guide);
+          of.textContent='/ '+pad(total);
+          name.textContent=cur.title;
+          [].forEach.call(ticks.children,function(t,idx){
+            t.className=idx+1<cur.guide?'done':(idx+1===cur.guide?'on':'');
+          });
+          sec.classList.remove('is-end');
+          nav.classList.add('in-section');
+        }else if(key==='end'){
+          num.textContent='';
+          of.textContent='';
+          name.textContent='The close';
+          [].forEach.call(ticks.children,function(t){t.className='done';});
+          sec.classList.add('is-end');
+          nav.classList.add('in-section');
+        }else{
+          nav.classList.remove('in-section');
+        }
+      }
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+      nav.style.setProperty('--p',p.toFixed(4));
+    }
+    var ticking=false;
+    function onScroll(){
+      if(ticking)return;
+      ticking=true;
+      requestAnimationFrame(function(){ticking=false;update();});
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('load',update);
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){update();});}
+    update();
+    requestAnimationFrame(update);
+  }
+})();
+</script>
+</body>
+</html>
